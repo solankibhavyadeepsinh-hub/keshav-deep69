@@ -58,14 +58,8 @@ def _resolve_dialect_name(db: Session) -> str:
 
 def _resolve_safe_db_label(db: Session) -> str:
     dialect = _resolve_dialect_name(db)
-    if dialect != "sqlite":
-        try:
-            bind = db.get_bind()
-            db_url = getattr(bind, "url", None)
-            db_name = getattr(db_url, "database", None) or "postgres"
-            return f"{dialect}:{str(db_name).split('/')[-1]}"
-        except Exception:
-            return dialect
+    if settings.is_hosted or dialect != "sqlite":
+        return "managed-postgresql" if dialect == "postgresql" else f"{dialect}:managed"
     return str(_resolve_active_db_file(db).name)
 
 
@@ -292,10 +286,10 @@ def download_sqlite_backup(
     operator: UserOutSchema = Depends(auth_service.require_operator),
     db: Session = Depends(get_db),
 ):
-    if _resolve_dialect_name(db) != "sqlite":
+    if settings.is_hosted or _resolve_dialect_name(db) != "sqlite":
         raise HTTPException(
-            status_code=400,
-            detail="Binary SQLite backup is only available in local SQLite mode; use verified JSON backup (/api/v1/backup/export) when using PostgreSQL.",
+            status_code=403 if settings.is_hosted else 400,
+            detail="Binary SQLite download is disabled in hosted PostgreSQL mode; use authenticated JSON backup (/api/v1/backup/export).",
         )
     db_file = _resolve_active_db_file(db)
     if not db_file.exists():

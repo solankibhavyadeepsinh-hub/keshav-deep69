@@ -94,6 +94,7 @@ def test_non_sqlite_system_health_and_backup_guard(tmp_path: Path):
             assert sbody["dbIntegrityOk"] is True
             assert sbody["dbEngine"] == "postgresql"
             assert sbody["offlineReadyArchitecture"] is False
+            assert sbody["dbPath"] == "managed-postgresql"
 
             sqlite_dl = client.get("/api/v1/backup/sqlite")
             assert sqlite_dl.status_code == 400
@@ -124,14 +125,15 @@ def test_proxy_forwarded_for_rate_limit_isolation(tmp_path: Path, monkeypatch):
         for _ in range(5):
             r = client.post(
                 "/api/v1/auth/login",
-                headers={"X-Forwarded-For": "203.0.113.10, 10.0.0.1"},
+                headers={"X-Forwarded-For": "198.51.100.42, 203.0.113.10"},
                 json={"username": "cloud_op", "password": "WrongPassword!999"},
             )
             assert r.status_code == 401
 
+        # Spoofing leftmost XFF entry must NOT bypass throttling when rightmost proxy hop is 203.0.113.10
         blocked = client.post(
             "/api/v1/auth/login",
-            headers={"X-Forwarded-For": "203.0.113.10, 10.0.0.1"},
+            headers={"X-Forwarded-For": "192.0.2.99, 203.0.113.10"},
             json={"username": "cloud_op", "password": "WrongPassword!999"},
         )
         assert blocked.status_code == 429

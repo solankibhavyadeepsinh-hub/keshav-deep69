@@ -133,6 +133,8 @@ export interface AuthStatusResponse {
   operatorCount: number;
   reviewerCount: number;
   sessionTtlHours: number;
+  publicSetupEnabled?: boolean;
+  hostedMode?: boolean;
 }
 
 export interface SessionAuthResponse {

@@ -357,6 +357,8 @@ class AuthStatusSchema(BaseModel):
     operatorCount: int
     reviewerCount: int
     sessionTtlHours: int
+    publicSetupEnabled: bool = True
+    hostedMode: bool = False
 
 
 class FirstRunSetupSchema(BaseModel):

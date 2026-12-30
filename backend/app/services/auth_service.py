@@ -50,6 +50,10 @@ class AuthConflictError(Exception):
     """Raised when account setup/creation conflicts with existing records."""
 
 
+class AuthForbiddenError(Exception):
+    """Raised when public setup is disabled in hosted deployments."""
+
+
 @dataclass
 class _ThrottleBucket:
     failures: int
@@ -265,6 +269,8 @@ def get_auth_status(db: Session) -> AuthStatusSchema:
         operatorCount=int(op_count),
         reviewerCount=int(rev_count),
         sessionTtlHours=settings.session_ttl_hours,
+        publicSetupEnabled=settings.allow_public_setup,
+        hostedMode=settings.is_hosted,
     )
 
 
@@ -294,6 +300,11 @@ def _issue_session(db: Session, user: UserAccountORM) -> SessionAuthResponseSche
 def setup_first_operator(
     db: Session, *, username: str, display_name: str, password: str
 ) -> SessionAuthResponseSchema:
+    if not settings.allow_public_setup:
+        raise AuthForbiddenError(
+            "Public first-operator registration is disabled in hosted mode; "
+            "provision the initial Operator via server environment variables."
+        )
     existing_count = db.scalar(select(func.count()).select_from(UserAccountORM)) or 0
     if existing_count > 0:
         raise AuthConflictError(
@@ -332,6 +343,59 @@ def setup_first_operator(
         detail="Created first-run local operator account",
     )
     return session_resp
+
+
+def provision_bootstrap_operator_if_configured(db: Session) -> bool:
+    """Create initial Operator idempotently from server-only env vars when no Operator exists."""
+    op_count = (
+        db.scalar(
+            select(func.count())
+            .select_from(UserAccountORM)
+            .where(UserAccountORM.role == "operator")
+        )
+        or 0
+    )
+    if op_count > 0:
+        return False
+
+    raw_user = (settings.bootstrap_operator_username or "").strip()
+    raw_password = settings.bootstrap_operator_password or ""
+    if not raw_user or not raw_password:
+        return False
+
+    norm_user = normalize_username(raw_user)
+    pw_hash = hash_password(raw_password)
+    display = (settings.bootstrap_operator_display_name or "Primary Operator").strip() or "Primary Operator"
+    now = _iso(_now_dt())
+
+    user = UserAccountORM(
+        id=f"USR-{secrets.token_hex(6).upper()}",
+        username=norm_user,
+        display_name=display,
+        role="operator",
+        password_hash=pw_hash,
+        is_active=True,
+        created_at=now,
+        last_login_at=None,
+    )
+    try:
+        db.add(user)
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        return False
+
+    record_audit(
+        db,
+        actor_username=user.username,
+        actor_role=user.role,
+        action="AUTH_BOOTSTRAP",
+        target_type="user_account",
+        target_id=user.id,
+        result="SUCCESS",
+        detail="Provisioned initial Operator from server environment configuration",
+    )
+    return True
 
 
 def create_user_account(

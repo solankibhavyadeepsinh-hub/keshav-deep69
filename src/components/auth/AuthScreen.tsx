@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ArrowLeft, Eye, EyeOff, KeyRound, ShieldCheck, WifiOff } from 'lucide-react';
+import { API_HOST_LABEL, IS_REMOTE_BACKEND } from '../../api/optialignApi';
 import { Button } from '../ui/Button';
 import { useWorkspace } from '../../state/WorkspaceContext';
 
@@ -125,7 +126,7 @@ export const AuthScreen: React.FC = () => {
                 OPTIALIGN
               </div>
               <div className="font-mono-tech text-[10px] whitespace-nowrap" style={{ color: 'var(--text-muted)' }}>
-                LOCAL ACCESS · {appVersion}
+                {IS_REMOTE_BACKEND ? 'HOSTED ACCESS' : 'LOCAL ACCESS'} · {appVersion}
               </div>
             </div>
           </div>
@@ -153,7 +154,11 @@ export const AuthScreen: React.FC = () => {
                 <KeyRound size={16} style={{ color: 'var(--accent-cyan)' }} />
               )}
               <h1 className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                {isSetup ? 'First-Run Operator Account Setup' : 'Sign In to Local Workstation'}
+                {isSetup
+                  ? 'First-Run Operator Account Setup'
+                  : IS_REMOTE_BACKEND
+                    ? 'Sign In to OptiAlign Workspace'
+                    : 'Sign In to Local Workstation'}
               </h1>
             </div>
             <p className="text-[12px]" style={{ color: 'var(--text-secondary)' }}>
@@ -334,9 +339,9 @@ export const AuthScreen: React.FC = () => {
               color: 'var(--text-muted)',
             }}
           >
-            Argon2id password hashing and session verification run locally on{' '}
-            <code className="font-mono-tech">127.0.0.1</code>. Offline Local Mode uses browser
-            storage only and does not sync to SQLite until signed in.
+            Argon2id password hashing and session verification run on{' '}
+            <code className="font-mono-tech">{API_HOST_LABEL}</code>. Offline Local Mode uses browser
+            storage only and does not sync to backend database until signed in.
           </div>
         </form>
       </div>

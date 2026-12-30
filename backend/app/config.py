@@ -5,6 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
+_TRUTHY = {"1", "true", "yes", "on"}
 
 
 def normalize_database_url(raw_url: str | None) -> str | None:
@@ -22,7 +23,7 @@ def normalize_database_url(raw_url: str | None) -> str | None:
 
 
 class Settings(BaseSettings):
-    """OptiAlign backend configuration (local SQLite default + production PostgreSQL)."""
+    """OptiAlign backend configuration (local SQLite default + hosted PostgreSQL)."""
 
     app_name: str = "OptiAlign API"
     app_version: str = "1.0.2"
@@ -33,7 +34,12 @@ class Settings(BaseSettings):
     database_url: str | None = None
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     session_ttl_hours: int = 8
+    hosted_mode: bool = False
+    public_setup_enabled: bool | None = None
     trust_proxy_headers: bool = False
+    bootstrap_operator_username: str | None = None
+    bootstrap_operator_display_name: str = "Primary Operator"
+    bootstrap_operator_password: str | None = None
 
     model_config = SettingsConfigDict(
         env_prefix="OPTIALIGN_",
@@ -41,6 +47,19 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore",
     )
+
+    @property
+    def is_hosted(self) -> bool:
+        render_flag = os.environ.get("RENDER", "").strip().lower() in _TRUTHY
+        return bool(self.hosted_mode or render_flag)
+
+    @property
+    def allow_public_setup(self) -> bool:
+        if self.is_hosted:
+            return False
+        if self.public_setup_enabled is not None:
+            return bool(self.public_setup_enabled)
+        return True
 
     @property
     def cors_origin_list(self) -> List[str]:
@@ -67,6 +86,26 @@ class Settings(BaseSettings):
         if not resolved.is_absolute():
             resolved = BACKEND_DIR / resolved
         return resolved
+
+
+def validate_hosted_configuration(cfg: Settings) -> None:
+    """Enforce strict production safety invariants when hosted mode is active."""
+    if not cfg.is_hosted:
+        return
+    db_url = cfg.effective_database_url
+    if not db_url.startswith("postgresql+psycopg://"):
+        raise RuntimeError(
+            "Hosted mode requires managed PostgreSQL via OPTIALIGN_DATABASE_URL or DATABASE_URL; "
+            "SQLite fallback is disabled in production."
+        )
+    origins = cfg.cors_origin_list
+    if not origins:
+        raise RuntimeError("Hosted mode requires explicit OPTIALIGN_CORS_ORIGINS.")
+    for origin in origins:
+        if origin == "*" or not origin.startswith("https://"):
+            raise RuntimeError(
+                f"Hosted mode requires explicit HTTPS CORS origins (got '{origin}')."
+            )
 
 
 settings = Settings()

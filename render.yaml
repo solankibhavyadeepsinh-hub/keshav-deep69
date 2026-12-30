@@ -10,11 +10,19 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.8
-      - key: OPTIALIGN_DATABASE_URL
-        sync: false
-      - key: OPTIALIGN_CORS_ORIGINS
-        sync: false
+      - key: OPTIALIGN_HOSTED_MODE
+        value: "true"
       - key: OPTIALIGN_TRUST_PROXY_HEADERS
         value: "true"
       - key: OPTIALIGN_SESSION_TTL_HOURS
         value: "8"
+      - key: OPTIALIGN_DATABASE_URL
+        sync: false
+      - key: OPTIALIGN_CORS_ORIGINS
+        sync: false
+      - key: OPTIALIGN_BOOTSTRAP_OPERATOR_USERNAME
+        sync: false
+      - key: OPTIALIGN_BOOTSTRAP_OPERATOR_DISPLAY_NAME
+        value: Primary Operator
+      - key: OPTIALIGN_BOOTSTRAP_OPERATOR_PASSWORD
+        sync: false

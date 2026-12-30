@@ -1,3 +1,5 @@
+import ipaddress
+
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
@@ -16,6 +18,39 @@ from ..services import auth_service
 router = APIRouter(prefix="/auth", tags=["Authentication & Roles"])
 
 
+def _normalize_ip_token(candidate: str | None) -> str | None:
+    if not candidate:
+        return None
+    cleaned = candidate.strip()
+    if not cleaned:
+        return None
+    try:
+        return str(ipaddress.ip_address(cleaned))
+    except ValueError:
+        return None
+
+
+def _extract_client_key(request: Request) -> str:
+    """Resolve client key without trusting arbitrary client-supplied forwarded headers."""
+    peer_ip = request.client.host if request.client and request.client.host else "local"
+    if not settings.trust_proxy_headers:
+        return peer_ip
+
+    # Behind a single trusted reverse proxy (e.g., Render), prefer edge-assigned True-Client-IP
+    # or the rightmost proxy-appended X-Forwarded-For entry rather than spoofable leftmost values.
+    true_client = _normalize_ip_token(request.headers.get("true-client-ip"))
+    if true_client:
+        return true_client
+
+    forwarded = request.headers.get("x-forwarded-for", "")
+    if forwarded:
+        rightmost = _normalize_ip_token(forwarded.split(",")[-1])
+        if rightmost:
+            return rightmost
+
+    return peer_ip
+
+
 @router.get("/status", response_model=AuthStatusSchema)
 def auth_status_endpoint(db: Session = Depends(get_db)):
     return auth_service.get_auth_status(db)
@@ -26,6 +61,14 @@ def first_run_setup_endpoint(
     payload: FirstRunSetupSchema,
     db: Session = Depends(get_db),
 ):
+    if not settings.allow_public_setup:
+        raise HTTPException(
+            status_code=403,
+            detail=(
+                "Public first-operator registration is disabled in hosted deployments; "
+                "provision the initial Operator via server environment variables."
+            ),
+        )
     try:
         return auth_service.setup_first_operator(
             db,
@@ -33,20 +76,12 @@ def first_run_setup_endpoint(
             display_name=payload.displayName,
             password=payload.password,
         )
+    except auth_service.AuthForbiddenError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     except auth_service.AuthConflictError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
-
-
-def _extract_client_key(request: Request) -> str:
-    if settings.trust_proxy_headers:
-        forwarded = request.headers.get("x-forwarded-for", "")
-        if forwarded:
-            first_ip = forwarded.split(",", 1)[0].strip()
-            if first_ip:
-                return first_ip[:64]
-    return request.client.host if request.client and request.client.host else "local"
 
 
 @router.post("/login", response_model=SessionAuthResponseSchema)

@@ -488,7 +488,13 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         setCurrentUser(null);
         if (authModeRef.current !== 'offline-local') {
           clearProtectedSessionState('logged-out');
-          setAuthMode('setup-required');
+          const allowSetup = status.publicSetupEnabled !== false;
+          if (!allowSetup) {
+            setAuthError(
+              'Hosted deployment requires server-provisioned bootstrap Operator credentials.',
+            );
+          }
+          setAuthMode(allowSetup ? 'setup-required' : 'login-required');
         }
         setBackendStatus('offline');
         return;
@@ -641,7 +647,13 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       const status = await getAuthStatusApi();
       if (!sessionGuardRef.current.isCurrent(promptEpoch)) return;
       setAuthStatus(status);
-      setAuthMode(status.initialized ? 'login-required' : 'setup-required');
+      const allowSetup = status.publicSetupEnabled !== false;
+      if (!status.initialized && !allowSetup) {
+        setAuthError(
+          'Hosted deployment requires server-provisioned bootstrap Operator credentials.',
+        );
+      }
+      setAuthMode(status.initialized || !allowSetup ? 'login-required' : 'setup-required');
     } catch {
       if (!sessionGuardRef.current.isCurrent(promptEpoch)) return;
       setBackendStatus('offline');
