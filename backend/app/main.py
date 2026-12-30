@@ -17,7 +17,10 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title=settings.app_name,
         version=settings.app_version,
-        description="Local-first SQLite + FastAPI persistence API for OptiAlign synthetic optical alignment research.",
+        description=(
+            "FastAPI persistence API supporting local SQLite and managed PostgreSQL "
+            "for OptiAlign synthetic optical alignment research."
+        ),
         lifespan=lifespan,
     )
 

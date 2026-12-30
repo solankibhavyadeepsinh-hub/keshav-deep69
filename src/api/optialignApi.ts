@@ -7,9 +7,25 @@ import {
 } from '../utils/simulationEngineSelector.ts';
 import { SYNTHETIC_PROJECTS } from '../data/syntheticExperiments.ts';
 
-export const API_BASE_URL =
+const RAW_API_BASE_URL =
   (import.meta as { env?: Record<string, string | undefined> }).env?.VITE_API_BASE_URL ??
   'http://127.0.0.1:8000/api/v1';
+
+export const API_BASE_URL = RAW_API_BASE_URL.replace(/\/+$/, '');
+
+export const IS_REMOTE_BACKEND = !/^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(
+  API_BASE_URL,
+);
+
+export const API_HOST_LABEL = (() => {
+  try {
+    return new URL(API_BASE_URL).host;
+  } catch {
+    return '127.0.0.1:8000';
+  }
+})();
+
+const API_REQUEST_TIMEOUT_MS = IS_REMOTE_BACKEND ? 45000 : 5000;
 
 const SESSION_TOKEN_KEY = 'optialign.phase7.session_token';
 
@@ -162,6 +178,7 @@ export interface SystemHealthDetails {
   lastBackupType: string | null;
   lastBackupVerified: boolean;
   offlineReadyArchitecture: boolean;
+  dbEngine?: string;
   recentErrors: SystemErrorEntry[];
 }
 
@@ -170,6 +187,7 @@ export interface HealthResponse {
   dbOk: boolean;
   version: string;
   dataSource: string;
+  dbEngine?: string;
   dbPath: string;
 }
 
@@ -228,7 +246,7 @@ async function executeGuardedFetch(
   options?: ApiRequestOptions,
 ): Promise<Response> {
   const controller = new AbortController();
-  const timeout = globalThis.setTimeout(() => controller.abort(), 5000);
+  const timeout = globalThis.setTimeout(() => controller.abort(), API_REQUEST_TIMEOUT_MS);
   const capturedGen = authGeneration;
   const capturedToken =
     options?.explicitToken !== undefined ? options.explicitToken : getAuthToken();

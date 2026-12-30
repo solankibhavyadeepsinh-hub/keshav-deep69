@@ -1,4 +1,5 @@
 import React from 'react';
+import { IS_REMOTE_BACKEND } from '../../api/optialignApi';
 import { useWorkspace } from '../../state/WorkspaceContext';
 
 export const StatusBar: React.FC = () => {
@@ -45,9 +46,10 @@ export const StatusBar: React.FC = () => {
         ? 'var(--status-warning)'
         : 'var(--status-error)';
 
+  const dbEngineLabel = IS_REMOTE_BACKEND ? 'POSTGRES LIVE' : 'SQLITE LIVE';
   const backendLabel =
     backendStatus === 'connected' && authMode === 'authenticated'
-      ? `SQLITE LIVE (${currentUser?.role.toUpperCase() ?? 'AUTH'})`
+      ? `${dbEngineLabel} (${currentUser?.role.toUpperCase() ?? 'AUTH'})`
       : backendStatus === 'connecting'
         ? 'BACKEND: CONNECTING'
         : backendStatus === 'error'

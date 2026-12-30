@@ -48,6 +48,27 @@ def _verify_sqlite_file(file_path: Path) -> bool:
         conn.close()
 
 
+def _resolve_dialect_name(db: Session) -> str:
+    try:
+        bind = db.get_bind()
+        return str(bind.dialect.name).lower()
+    except Exception:
+        return "sqlite"
+
+
+def _resolve_safe_db_label(db: Session) -> str:
+    dialect = _resolve_dialect_name(db)
+    if dialect != "sqlite":
+        try:
+            bind = db.get_bind()
+            db_url = getattr(bind, "url", None)
+            db_name = getattr(db_url, "database", None) or "postgres"
+            return f"{dialect}:{str(db_name).split('/')[-1]}"
+        except Exception:
+            return dialect
+    return str(_resolve_active_db_file(db).name)
+
+
 @router.get("/health")
 def health_check(db: Session = Depends(get_db)):
     try:
@@ -55,12 +76,14 @@ def health_check(db: Session = Depends(get_db)):
         db_ok = True
     except SQLAlchemyError:
         db_ok = False
+    dialect = _resolve_dialect_name(db)
     return {
         "status": "ok" if db_ok else "degraded",
         "dbOk": db_ok,
         "version": settings.app_version,
         "dataSource": "synthetic_only",
-        "dbPath": str(_resolve_active_db_file(db).name),
+        "dbEngine": dialect,
+        "dbPath": _resolve_safe_db_label(db),
     }
 
 
@@ -69,18 +92,28 @@ def system_health_details(
     _user: UserOutSchema = Depends(auth_service.require_authenticated),
     db: Session = Depends(get_db),
 ):
+    dialect = _resolve_dialect_name(db)
     db_ok = False
     db_integrity_ok = False
+    db_size = 0
     try:
         db.execute(text("SELECT 1"))
         db_ok = True
-        row = db.execute(text("PRAGMA quick_check")).fetchone()
-        db_integrity_ok = bool(row and str(row[0]).lower() == "ok")
+        if dialect == "sqlite":
+            row = db.execute(text("PRAGMA quick_check")).fetchone()
+            db_integrity_ok = bool(row and str(row[0]).lower() == "ok")
+            db_file = _resolve_active_db_file(db)
+            db_size = db_file.stat().st_size if db_file.exists() else 0
+        else:
+            db_integrity_ok = True
+            try:
+                size_row = db.execute(text("SELECT pg_database_size(current_database())")).fetchone()
+                db_size = int(size_row[0]) if size_row and size_row[0] is not None else 0
+            except SQLAlchemyError:
+                db_size = 0
     except SQLAlchemyError as exc:
-        audit_service.record_system_error(db, "system.health", f"SQLite connectivity check failed: {exc}")
+        audit_service.record_system_error(db, "system.health", f"Database connectivity check failed: {exc}")
 
-    db_file = _resolve_active_db_file(db)
-    db_size = db_file.stat().st_size if db_file.exists() else 0
     exp_count = int(db.scalar(select(func.count()).select_from(ExperimentORM)) or 0)
     rpt_count = int(db.scalar(select(func.count()).select_from(ReportSnapshotORM)) or 0)
     bm_count = int(db.scalar(select(func.count()).select_from(BenchmarkRunORM)) or 0)
@@ -94,7 +127,7 @@ def system_health_details(
         dbIntegrityOk=db_integrity_ok,
         appVersion=settings.app_version,
         dataSource="synthetic_only",
-        dbPath=db_file.name,
+        dbPath=_resolve_safe_db_label(db),
         dbSizeBytes=db_size,
         experimentCount=exp_count,
         reportCount=rpt_count,
@@ -109,7 +142,8 @@ def system_health_details(
             str(backup_meta["lastBackupType"]) if backup_meta.get("lastBackupType") else None
         ),
         lastBackupVerified=bool(backup_meta.get("lastBackupVerified", False)),
-        offlineReadyArchitecture=True,
+        offlineReadyArchitecture=(dialect == "sqlite"),
+        dbEngine=dialect,
         recentErrors=recent_errors,
     )
 
@@ -258,6 +292,11 @@ def download_sqlite_backup(
     operator: UserOutSchema = Depends(auth_service.require_operator),
     db: Session = Depends(get_db),
 ):
+    if _resolve_dialect_name(db) != "sqlite":
+        raise HTTPException(
+            status_code=400,
+            detail="Binary SQLite backup is only available in local SQLite mode; use verified JSON backup (/api/v1/backup/export) when using PostgreSQL.",
+        )
     db_file = _resolve_active_db_file(db)
     if not db_file.exists():
         raise HTTPException(status_code=404, detail="SQLite database file not yet initialized")

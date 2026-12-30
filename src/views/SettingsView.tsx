@@ -11,6 +11,7 @@ import {
   UserPlus,
 } from 'lucide-react';
 import {
+  API_HOST_LABEL,
   AuditLogEntry,
   BackupBundle,
   createUserApi,
@@ -303,7 +304,7 @@ export const SettingsView: React.FC = () => {
                   label: 'Backend API',
                   value:
                     backendStatus === 'connected' && authMode === 'authenticated'
-                      ? 'ONLINE (127.0.0.1)'
+                      ? `ONLINE (${API_HOST_LABEL})`
                       : 'DISCONNECTED',
                   tone:
                     backendStatus === 'connected' && authMode === 'authenticated'
@@ -311,10 +312,15 @@ export const SettingsView: React.FC = () => {
                       : 'var(--status-warning)',
                 },
                 {
-                  label: 'SQLite Connectivity',
+                  label:
+                    healthDetails?.dbEngine === 'postgresql'
+                      ? 'PostgreSQL Connectivity'
+                      : 'SQLite Connectivity',
                   value: healthDetails
                     ? healthDetails.dbOk && healthDetails.dbIntegrityOk
-                      ? 'OK · QUICK CHECK PASS'
+                      ? healthDetails.dbEngine === 'postgresql'
+                        ? 'OK · POSTGRES CONNECTED'
+                        : 'OK · QUICK CHECK PASS'
                       : 'DEGRADED'
                     : 'LOCAL BROWSER CACHE',
                   tone: healthDetails?.dbOk ? 'var(--status-nominal)' : 'var(--status-warning)',
@@ -330,7 +336,10 @@ export const SettingsView: React.FC = () => {
                   tone: 'var(--accent-cyan)',
                 },
                 {
-                  label: 'SQLite Storage',
+                  label:
+                    healthDetails?.dbEngine === 'postgresql'
+                      ? 'Managed Database Storage'
+                      : 'SQLite Storage',
                   value: healthDetails
                     ? `${(healthDetails.dbSizeBytes / 1024).toFixed(1)} KB (${healthDetails.experimentCount} runs, ${healthDetails.reportCount} rpts)`
                     : `${savedCount} local saved runs`,
@@ -817,7 +826,9 @@ export const SettingsView: React.FC = () => {
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
-                {backendStatus === 'connected' && !isReviewer && (
+                {backendStatus === 'connected' &&
+                  !isReviewer &&
+                  healthDetails?.dbEngine !== 'postgresql' && (
                   <Button
                     size="sm"
                     variant="default"

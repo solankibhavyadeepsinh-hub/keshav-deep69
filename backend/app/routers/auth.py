@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
 from sqlalchemy.orm import Session
 
+from ..config import settings
 from ..database import get_db
 from ..schemas import (
     AuthStatusSchema,
@@ -38,13 +39,23 @@ def first_run_setup_endpoint(
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+def _extract_client_key(request: Request) -> str:
+    if settings.trust_proxy_headers:
+        forwarded = request.headers.get("x-forwarded-for", "")
+        if forwarded:
+            first_ip = forwarded.split(",", 1)[0].strip()
+            if first_ip:
+                return first_ip[:64]
+    return request.client.host if request.client and request.client.host else "local"
+
+
 @router.post("/login", response_model=SessionAuthResponseSchema)
 def login_endpoint(
     payload: LoginRequestSchema,
     request: Request,
     db: Session = Depends(get_db),
 ):
-    client_key = request.client.host if request.client and request.client.host else "local"
+    client_key = _extract_client_key(request)
     try:
         return auth_service.login_with_credentials(
             db,

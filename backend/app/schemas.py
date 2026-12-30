@@ -420,5 +420,6 @@ class SystemHealthDetailsSchema(BaseModel):
     lastBackupType: str | None = None
     lastBackupVerified: bool
     offlineReadyArchitecture: bool
+    dbEngine: str = "sqlite"
     recentErrors: list[SystemErrorEntrySchema]
 

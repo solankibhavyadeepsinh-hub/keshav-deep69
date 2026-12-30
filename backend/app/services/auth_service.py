@@ -13,6 +13,7 @@ from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from fastapi import Depends, Header, HTTPException, status
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..config import settings
@@ -311,8 +312,14 @@ def setup_first_operator(
         created_at=now,
         last_login_at=now,
     )
-    db.add(user)
-    db.commit()
+    try:
+        db.add(user)
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise AuthConflictError(
+            "Initial operator account already exists; use login instead of setup"
+        ) from exc
     session_resp = _issue_session(db, user)
     record_audit(
         db,
@@ -352,8 +359,14 @@ def create_user_account(
         created_at=now,
         last_login_at=None,
     )
-    db.add(user)
-    db.commit()
+    try:
+        db.add(user)
+        db.commit()
+    except IntegrityError as exc:
+        db.rollback()
+        raise AuthConflictError(
+            "Initial operator account already exists; use login instead of setup"
+        ) from exc
     record_audit(
         db,
         actor_username=actor.username,
