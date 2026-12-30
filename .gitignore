@@ -5,6 +5,7 @@ backend/.venv/
 
 # Builds & caches
 dist/
+dist-demo/
 *.tsbuildinfo
 __pycache__/
 *.py[cod]

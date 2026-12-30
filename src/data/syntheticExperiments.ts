@@ -14,7 +14,7 @@ import {
   DEFAULT_SIMULATION_RULE_VERSION,
 } from '../utils/simulationEngineSelector.ts';
 
-export const APP_VERSION = 'v1.0.1';
+export const APP_VERSION = 'v1.0.2';
 export const DEFAULT_DURATION_SEC = 30.0;
 export const STEP_SEC = 0.2;
 
@@ -141,7 +141,7 @@ export const EDUCATIONAL_SCENARIOS: ScenarioDefinition[] = [
       controlLoopEnabled: true,
       relativeBrightnessPct: 82,
       markerPositionUrad: 45,
-      observationAvailable: false,
+      observationAvailable: true,
       simulatedObstruction: false,
       durationSec: 30,
     },

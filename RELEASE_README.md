@@ -1,4 +1,4 @@
-# OptiAlign — Local Release README (v1.0.1)
+# OptiAlign — Local Release README (v1.0.2)
 
 > **SYNTHETIC SIMULATION — NOT FIELD VALIDATED.**
 > OptiAlign is a local-first engineering research and educational simulation platform using synthetic data only. It does not control physical hardware and has not undergone physical, optical bench, or field validation.
@@ -10,11 +10,11 @@
 - **Python:** Tested with `3.14.6` (Python 3.12+ recommended) with `venv`
 - **Browser:** Modern Chromium/Edge/Firefox desktop browser
 - **Ports:** `127.0.0.1:8000` (FastAPI SQLite backend) and `localhost:5173` (Vite frontend preview / dev)
-- **Release Identifiers:** Application release `v1.0.1` (frontend `APP_VERSION`: `v1.0.1`, `package.json`: `1.0.1`, backend API: `1.0.1`). Historical algorithm/benchmark rule identifiers (`optialign-rules-v0.4.0`, `optialign-rules-v2.2.0-exp`, `optialign-rules-v2.2.0-balanced-exp`) remain explicitly preserved and unchanged.
+- **Release Identifiers:** Application release `v1.0.2` (frontend `APP_VERSION`: `v1.0.2`, `package.json`: `1.0.2`, `package-lock.json`: `1.0.2`, backend API: `1.0.2`). Historical algorithm/benchmark rule identifiers (`optialign-rules-v0.4.0`, `optialign-rules-v2.2.0-exp`, `optialign-rules-v2.2-62-exp`) remain explicitly preserved and unchanged.
 
 ## 2. Fresh Installation Instructions
 
-Extract `OptiAlign_v1.0.1_Review.zip` (packaged with portable forward-slash ZIP entry paths for Windows, macOS, and Linux extractors) to a local folder (e.g. `C:\Apps\OptiAlign`), open PowerShell in that folder, and run:
+Extract `OptiAlign_v1.0.2_Final.zip` (packaged with portable forward-slash ZIP entry paths for Windows, macOS, and Linux extractors) to a local folder (e.g. `C:\Apps\OptiAlign`), open PowerShell in that folder, and run:
 
 ### Frontend setup and production build
 ```powershell
@@ -114,3 +114,4 @@ npm.cmd run build
 - **Algorithm versions:** Default mode is Safety-First (`V2.2-65`); Balanced (`V2.2-62`) is optional. Legacy `V1` historical records retain original attribution and are never silently relabeled as `V2.2`.
 - **Offline mode:** Works without internet once dependencies are installed and frontend/backend run locally. Features requiring the backend remain clearly marked unavailable if the backend process is stopped.
 - **Windows-specific launcher:** `Launch OptiAlign.bat` and `.venv\Scripts\python.exe` target Windows; macOS/Linux require adjusting the venv path (`backend/.venv/bin/python`) and running `node scripts/launch-optialign.mjs` directly.
+- **Public synthetic demo build:** To build a zero-backend static demo into `dist-demo/`, set `$env:VITE_DEMO_ONLY='true'` and run `npx vite build --outDir dist-demo` (no auth, no SQLite, no `/api/v1/*` requests).

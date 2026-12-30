@@ -54,17 +54,39 @@ describe('OptiAlign Phase 2 Synthetic Simulation Engine', () => {
     }
   });
 
-  it('reports null brightness and marker observations when observation data is missing', () => {
+  it('models temporary missing-observation dropout followed by recovery while preserving manual full-run toggle', () => {
     const scen = EDUCATIONAL_SCENARIOS.find((s) => s.id === 'missing-observation')!;
+    assert.equal(scen.defaults.observationAvailable, true);
     const { frames } = generateSyntheticTelemetry(scen.defaults, project);
-    const missingFrames = frames.filter((f) => !f.observationAvailable);
-    assert.ok(missingFrames.length > 0);
-    for (const frame of missingFrames) {
+    const firstMissingIdx = frames.findIndex((f) => !f.observationAvailable);
+    const lastMissingIdx = frames.map((f) => !f.observationAvailable).lastIndexOf(true);
+
+    assert.ok(firstMissingIdx > 0, 'Expected available telemetry before dropout');
+    assert.ok(lastMissingIdx >= firstMissingIdx, 'Expected temporary dropout interval');
+    assert.ok(lastMissingIdx < frames.length - 1, 'Expected telemetry recovery after dropout');
+
+    for (const frame of frames.slice(0, firstMissingIdx)) {
+      assert.equal(frame.observationAvailable, true);
+      assert.notEqual(frame.relativeBrightnessPct, null);
+    }
+    for (const frame of frames.slice(firstMissingIdx, lastMissingIdx + 1)) {
+      assert.equal(frame.observationAvailable, false);
       assert.equal(frame.relativeBrightnessPct, null);
       assert.equal(frame.markerObservationUrad, null);
       const rec = buildRecommendation(frame, scen.defaults, project);
       assert.equal(rec.state, 'UNAVAILABLE');
     }
+    for (const frame of frames.slice(lastMissingIdx + 1)) {
+      assert.equal(frame.observationAvailable, true);
+      assert.notEqual(frame.relativeBrightnessPct, null);
+    }
+
+    // Manual full-run missing-data toggle must still mark all frames unavailable.
+    const manualRun = generateSyntheticTelemetry(
+      { ...scen.defaults, observationAvailable: false },
+      project,
+    );
+    assert.ok(manualRun.frames.every((f) => !f.observationAvailable && f.relativeBrightnessPct === null));
   });
 
   it('exports synthetic observations as CSV with explicit UNAVAILABLE markers', () => {

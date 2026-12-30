@@ -171,7 +171,7 @@ export function evaluateWithSimulationAlgorithm(
   const mode = resolveSimulationAlgorithmMode(algorithmInput);
   const raw =
     mode === 'v2.2-62'
-      ? evaluateDecisionV22Balanced(frame, project)
+      ? evaluateDecisionV22Balanced(frame)
       : evaluateDecisionV22(frame, project);
   return sanitizeDecisionTrims(raw);
 }

@@ -54,6 +54,8 @@ const ViewFallback: React.FC = () => (
   </div>
 );
 
+const IS_DEMO_ONLY = import.meta.env.VITE_DEMO_ONLY === 'true';
+
 const AppShell: React.FC = () => {
   const { activeNav, authMode, currentUser, focusMode, presentationMode, surfaceMode } = useWorkspace();
   const sessionScopeKey = `${authMode}:${currentUser?.id ?? 'anon'}`;
@@ -66,7 +68,7 @@ const AppShell: React.FC = () => {
     );
   }
 
-  if (surfaceMode === 'landing') {
+  if (IS_DEMO_ONLY || surfaceMode === 'landing') {
     return <LandingView />;
   }
 

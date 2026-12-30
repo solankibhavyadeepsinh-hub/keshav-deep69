@@ -10,6 +10,7 @@ import {
   buildDecisionHistory,
   evaluateDecision,
 } from '../src/utils/decisionEngine.ts';
+import { evaluateDecisionV22, evaluateDecisionV22Balanced } from '../src/utils/decisionEngineV22.ts';
 import type { TelemetryFrame } from '../src/types/optialign.ts';
 
 describe('OptiAlign Phase 3 Explainable Decision Intelligence', () => {
@@ -43,7 +44,9 @@ describe('OptiAlign Phase 3 Explainable Decision Intelligence', () => {
     assert.equal(holdEval.evidenceState, 'Sufficient evidence');
 
     // 2. CORRECTION SUGGESTED
-    const displaced = applyWhatIfModification(baseFrame, project, {
+    const displaced = applyWhatIfModification({
+      ...baseFrame, pitchErrUrad: 145, yawErrUrad: 0, totalAngularErrUrad: 145,
+    }, project, {
       markerObservationUrad: 145,
     });
     const corrEval = evaluateDecision(displaced, project);
@@ -117,6 +120,49 @@ describe('OptiAlign Phase 3 Explainable Decision Intelligence', () => {
       evaluateDecision(originalSnapshot, project).decisionState,
       evaluateDecision(modified, project).decisionState,
     );
+  });
+
+  it('rejects non-finite scintillation before evaluating conflicts', () => {
+    for (const scintillationIndex of [NaN, Infinity, -Infinity]) {
+      assert.equal(evaluateDecision({ ...baseFrame, scintillationIndex }, project).decisionState, 'NO DATA');
+    }
+  });
+
+  it('keeps combined readings without enabling blocked or missing frames', () => {
+    for (const obstructionActive of [true, false]) {
+      const changed = applyWhatIfModification(baseFrame, project, {
+        observationAvailable: obstructionActive, obstructionActive,
+        markerObservationUrad: 140, relativeBrightnessPct: 81,
+      });
+      assert.equal(changed.markerObservationUrad, 140);
+      assert.equal(changed.relativeBrightnessPct, 81);
+      assert.equal(changed.dataValid, false);
+      assert.equal(evaluateDecision(changed, project).decisionState, obstructionActive ? 'INSPECT' : 'NO DATA');
+    }
+  });
+
+  it('keeps measured telemetry independent of marker changes', () => {
+    const markerObservationUrad = 145;
+    assert.deepEqual(applyWhatIfModification(baseFrame, project, { markerObservationUrad }),
+      { ...baseFrame, markerObservationUrad });
+  });
+
+  it('checks power at and beyond 150 and yaw independently of reported total', () => {
+    for (const totalAngularErrUrad of [149, 150, 200]) {
+      assert.equal(evaluateDecision({ ...baseFrame, totalAngularErrUrad, pitchErrUrad: totalAngularErrUrad,
+        markerObservationUrad: totalAngularErrUrad, yawErrUrad: 0, relativeBrightnessPct: 75,
+        rxPowerDbm: -31 }, project).decisionState, 'INSPECT');
+    }
+    for (const yawErrUrad of [-85, 85]) {
+      assert.equal(evaluateDecision({ ...baseFrame, yawErrUrad }, project).decisionState, 'INSPECT');
+    }
+  });
+
+  it('allows exactly 10 urad vector discrepancy in both V2.2 profiles without a project', () => {
+    for (const evaluate of [evaluateDecisionV22, evaluateDecisionV22Balanced]) {
+      assert.equal(evaluate({ ...baseFrame, totalAngularErrUrad: 20 }).decisionState, 'HOLD');
+      assert.equal(evaluate({ ...baseFrame, totalAngularErrUrad: 20.1 }).decisionState, 'INSPECT');
+    }
   });
 
   it('synchronizes Decision History transitions across the experiment timeline', () => {

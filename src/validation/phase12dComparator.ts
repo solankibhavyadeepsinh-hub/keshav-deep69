@@ -422,7 +422,7 @@ export function runPhase12DComparison(): Phase12DComparisonBundle {
       proxyGuardedEvaluations++;
 
       const g62 = createGuardedObservableFrame(item.observedFrame, auditTracker);
-      const b62Res = evaluateDecisionV22Balanced(g62, project);
+      const b62Res = evaluateDecisionV22Balanced(g62);
       proxyGuardedEvaluations++;
 
       ctrlRecs.push({ oracleClass: oracle.oracleClass, evalRes: ctrlRes });

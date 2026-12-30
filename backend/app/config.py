@@ -10,7 +10,7 @@ class Settings(BaseSettings):
     """OptiAlign local-first backend configuration."""
 
     app_name: str = "OptiAlign API"
-    app_version: str = "1.0.1"
+    app_version: str = "1.0.2"
     api_prefix: str = "/api/v1"
     host: str = "127.0.0.1"
     port: int = 8000

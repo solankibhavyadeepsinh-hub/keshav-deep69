@@ -208,6 +208,8 @@ interface WorkspaceContextValue {
   setMobileNavOpen: (open: boolean) => void;
 }
 
+const IS_DEMO_ONLY = import.meta.env.VITE_DEMO_ONLY === 'true';
+
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
 function migrateSavedRecord(raw: ExperimentRecord): ExperimentRecord {
@@ -456,6 +458,14 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   );
 
   const syncFromBackend = useCallback(async () => {
+    if (IS_DEMO_ONLY) {
+      setIsLoadingBackend(false);
+      setBackendStatus('offline');
+      setBackendError(null);
+      setAuthMode('offline-local');
+      setSurfaceMode('landing');
+      return;
+    }
     const reqEpoch = sessionGuardRef.current.beginTransition(null);
     setIsLoadingBackend(true);
     setBackendStatus('connecting');
@@ -614,6 +624,10 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, [clearProtectedSessionState]);
 
   const openSignInPrompt = useCallback(async () => {
+    if (IS_DEMO_ONLY) {
+      setSurfaceMode('landing');
+      return;
+    }
     const promptEpoch = sessionGuardRef.current.beginTransition(null);
     setAuthError(null);
     setSurfaceMode('workspace');
@@ -642,6 +656,11 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, []);
 
   const openWorkspaceSurface = useCallback(() => {
+    if (IS_DEMO_ONLY) {
+      setPresentationMode(false);
+      setSurfaceMode('landing');
+      return;
+    }
     setPresentationMode(false);
     setSurfaceMode('workspace');
   }, []);

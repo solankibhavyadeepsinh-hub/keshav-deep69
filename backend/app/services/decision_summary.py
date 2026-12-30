@@ -142,7 +142,7 @@ def evaluate_frame_with_trims(
         b, frame.totalAngularErrUrad, scint, frame.rxPowerDbm
     )
 
-    if vector_mismatch > 5.0 or marker_diff > 20.0 or rx_deficit >= 6.0 or scint >= 0.35:
+    if vector_mismatch > 10.0 or marker_diff > 20.0 or rx_deficit >= 6.0 or scint >= 0.35:
         return (
             "INSPECT",
             "Conflicting observations",
@@ -195,8 +195,12 @@ def evaluate_frame_with_trims(
 def _evaluate_legacy_with_trims(
     frame: TelemetryFrameSchema,
 ) -> tuple[str, str, str, str, float | None, float | None, float | None]:
+    if not math.isfinite(frame.scintillationIndex):
+        return ("NO DATA", "Insufficient data", "Invalid observation input",
+                "Non-finite scintillation index.", None, None, None)
     if (
-        not frame.observationAvailable
+        frame.obstructionActive
+        or not frame.observationAvailable
         or frame.relativeBrightnessPct is None
         or frame.markerObservationUrad is None
     ):
@@ -225,8 +229,8 @@ def _evaluate_legacy_with_trims(
     total_err = frame.totalAngularErrUrad
     scint = frame.scintillationIndex
     if (
-        (b >= 75 and frame.rxPowerDbm <= -31.0 and total_err < 150)
-        or (abs(marker) < 20 and total_err >= 85)
+        (b >= 75 and frame.rxPowerDbm <= -31.0)
+        or (abs(marker) < 20 and (total_err >= 85 or abs(frame.yawErrUrad) >= 85))
         or (scint >= 0.35 and b >= 65)
     ):
         return (

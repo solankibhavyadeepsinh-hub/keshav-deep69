@@ -42,7 +42,7 @@ export const METHOD_B_V22_FROZEN_THRESHOLDS: DecisionV22Thresholds = {
   scintillationLimitedThreshold: 0.25,
   scintillationConflictThreshold: 0.35,
   pitchMarkerConsistencyToleranceUrad: 20.0,
-  vectorNormToleranceUrad: 5.0,
+  vectorNormToleranceUrad: 10.0,
 };
 
 /**
@@ -96,7 +96,7 @@ function buildAbstainEvaluation(
 
 export function evaluateDecisionV22(
   frame: TelemetryFrame,
-  _project: OpticalProject,
+  _project?: OpticalProject,
   thresholds: DecisionV22Thresholds = METHOD_B_V22_FROZEN_THRESHOLDS,
   ruleLabel: string = METHOD_B_V22_RULE_VERSION,
 ): DecisionEvaluation {
@@ -328,11 +328,10 @@ export function evaluateDecisionV22(
 
 export function evaluateDecisionV22Balanced(
   frame: TelemetryFrame,
-  project: OpticalProject,
 ): DecisionEvaluation {
   return evaluateDecisionV22(
     frame,
-    project,
+    undefined,
     METHOD_B_V22_BALANCED_THRESHOLDS,
     METHOD_B_V22_BALANCED_RULE_VERSION,
   );

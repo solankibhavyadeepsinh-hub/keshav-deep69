@@ -24,7 +24,7 @@ describe('OptiAlign Phase 15 Landing & Workspace Decision Parity', () => {
   it('uses Safety-First V2.2-65 as default across landing demo and workspace', () => {
     assert.equal(DEFAULT_SIMULATION_ALGORITHM_MODE, 'v2.2-65');
     assert.equal(DEFAULT_SIMULATION_RULE_VERSION, 'optialign-rules-v2.2.0-exp');
-    assert.equal(APP_VERSION, 'v1.0.1');
+    assert.equal(APP_VERSION, 'v1.0.2');
   });
 
   it('returns VERIFY with null trims for both 6 urad and 148 urad at 60% brightness under V2.2-65', () => {

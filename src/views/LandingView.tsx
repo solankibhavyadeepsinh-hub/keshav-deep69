@@ -85,8 +85,9 @@ export const LandingView: React.FC = () => {
   const [docsOpen, setDocsOpen] = useState<boolean>(false);
 
   const activeStory = STORY_STEPS[activeStepIdx];
+  const isDemoOnly = import.meta.env.VITE_DEMO_ONLY === 'true';
   const latestAuthorizedBenchmark =
-    authMode === 'authenticated' && benchmarkHistory.length > 0
+    !isDemoOnly && authMode === 'authenticated' && benchmarkHistory.length > 0
       ? benchmarkHistory[0]
       : null;
 
@@ -151,8 +152,12 @@ export const LandingView: React.FC = () => {
               <Presentation size={13} strokeWidth={1.75} />
               <span>Presentation</span>
             </Button>
-            <Button size="sm" variant="primary" onClick={openWorkspaceSurface}>
-              <span>Open Workspace</span>
+            <Button
+              size="sm"
+              variant="primary"
+              onClick={isDemoOnly ? () => scrollToSection('demo') : openWorkspaceSurface}
+            >
+              <span>{isDemoOnly ? 'Try Live Demo' : 'Open Workspace'}</span>
               <ArrowRight size={13} strokeWidth={1.75} />
             </Button>
           </div>
@@ -224,11 +229,15 @@ export const LandingView: React.FC = () => {
                 variant="primary"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  openWorkspaceSurface();
+                  if (isDemoOnly) {
+                    scrollToSection('demo');
+                  } else {
+                    openWorkspaceSurface();
+                  }
                 }}
                 className="justify-center"
               >
-                <span>Open Workspace</span>
+                <span>{isDemoOnly ? 'Try Live Demo' : 'Open Workspace'}</span>
                 <ArrowRight size={13} />
               </Button>
             </div>
@@ -749,7 +758,10 @@ export const LandingView: React.FC = () => {
               </div>
             </div>
 
-            <ProductShowcase onOpenWorkspace={openWorkspaceSurface} />
+            <ProductShowcase
+              onOpenWorkspace={isDemoOnly ? () => scrollToSection('demo') : openWorkspaceSurface}
+              demoOnly={isDemoOnly}
+            />
           </div>
         </section>
       </main>
@@ -849,7 +861,9 @@ export const LandingView: React.FC = () => {
             }}
           >
             <span>OPTIALIGN · AUTOMATIC OPTICAL AXIS ALIGNMENT SIMULATION WORKSPACE</span>
-            <span>{appVersion} · SYNTHETIC EDUCATIONAL DATA ONLY</span>
+            <span>
+              {appVersion} · {isDemoOnly ? 'PUBLIC SYNTHETIC DEMO (NO BACKEND)' : 'SYNTHETIC EDUCATIONAL DATA ONLY'}
+            </span>
           </div>
         </div>
       </footer>

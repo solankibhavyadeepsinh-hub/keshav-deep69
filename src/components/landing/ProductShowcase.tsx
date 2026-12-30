@@ -16,9 +16,13 @@ type ShowcaseTabId = 'workspace' | 'inspector' | 'comparison' | 'failures' | 're
 
 interface ProductShowcaseProps {
   onOpenWorkspace: () => void;
+  demoOnly?: boolean;
 }
 
-export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onOpenWorkspace }) => {
+export const ProductShowcase: React.FC<ProductShowcaseProps> = ({
+  onOpenWorkspace,
+  demoOnly = false,
+}) => {
   const [activeTab, setActiveTab] = useState<ShowcaseTabId>('workspace');
 
   const publicPresets = useMemo(() => createPresetExperiments(), []);
@@ -118,7 +122,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onOpenWorkspac
         </div>
 
         <Button size="sm" variant="primary" onClick={onOpenWorkspace}>
-          <span>Open Full Workspace</span>
+          <span>{demoOnly ? 'Try Live Demo' : 'Open Full Workspace'}</span>
           <ArrowUpRight size={13} />
         </Button>
       </div>

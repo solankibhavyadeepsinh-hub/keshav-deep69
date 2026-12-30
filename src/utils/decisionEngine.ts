@@ -31,6 +31,7 @@ export function evaluateDecision(
     !isFiniteNumber(frame.yawErrUrad) ||
     !isFiniteNumber(frame.totalAngularErrUrad) ||
     !isFiniteNumber(frame.rxPowerDbm) ||
+    !isFiniteNumber(frame.scintillationIndex) ||
     (frame.relativeBrightnessPct !== null &&
       (!isFiniteNumber(frame.relativeBrightnessPct) ||
         frame.relativeBrightnessPct < 0 ||
@@ -69,6 +70,7 @@ export function evaluateDecision(
   }
 
   if (
+    frame.obstructionActive ||
     !frame.observationAvailable ||
     frame.relativeBrightnessPct === null ||
     frame.markerObservationUrad === null
@@ -155,15 +157,16 @@ export function evaluateDecision(
 
   // 2. Check for conflicting observations (e.g., high brightness yet severe Rx power / scintillation conflict,
   // or small 1D marker readout alongside large 2D total angular offset)
-  const powerMismatch = brightness >= 75 && frame.rxPowerDbm <= -31.0 && totalErr < 150;
+  const powerMismatch = brightness >= 75 && frame.rxPowerDbm <= -31.0;
   const axisMismatch = Math.abs(markerObs) < 20 && totalErr >= 85;
+  const yawDriftOnly = Math.abs(frame.yawErrUrad) >= 85 && Math.abs(markerObs) < 20;
   const severeScintConflict = scint >= 0.35 && brightness >= 65;
 
-  if (powerMismatch || axisMismatch || severeScintConflict) {
+  if (powerMismatch || axisMismatch || yawDriftOnly || severeScintConflict) {
     const conflictCause = powerMismatch
       ? `High source brightness (${brightness.toFixed(1)}%) conflicts with depressed synthetic Rx power (${frame.rxPowerDbm.toFixed(2)} dBm).`
-      : axisMismatch
-        ? `Pitch marker observation (${markerObs.toFixed(1)} µrad) appears centered while 2D total offset is ${totalErr.toFixed(1)} µrad (orthogonal yaw drift).`
+      : axisMismatch || yawDriftOnly
+        ? `Pitch marker observation (${markerObs.toFixed(1)} µrad) appears centered while total offset is ${totalErr.toFixed(1)} µrad and yaw is ${frame.yawErrUrad.toFixed(1)} µrad.`
         : `Elevated atmospheric scintillation (${scint.toFixed(3)}) introduces conflicting transient readings despite ${brightness.toFixed(1)}% brightness.`;
 
     return {
@@ -442,12 +445,12 @@ export function buildDecisionHistory(
 }
 
 /**
- * Applies an isolated single-observation What-If modification to a cloned TelemetryFrame
+ * Applies a combined What-If patch to a cloned TelemetryFrame
  * without mutating the original snapshot or experiment.
  */
 export function applyWhatIfModification(
   original: TelemetryFrame,
-  project: OpticalProject,
+  _project: OpticalProject,
   patch: {
     relativeBrightnessPct?: number;
     markerObservationUrad?: number;
@@ -456,73 +459,51 @@ export function applyWhatIfModification(
   },
 ): TelemetryFrame {
   const cloned: TelemetryFrame = { ...original };
-  const focalUmPerUrad = project.focalLengthMm * 0.001;
 
-  if (patch.observationAvailable !== undefined) {
-    cloned.observationAvailable = patch.observationAvailable;
-    if (!patch.observationAvailable) {
-      cloned.relativeBrightnessPct = null;
+  // Apply flags first, then explicit readings. Retaining hypothetical inputs
+  // does not make an unavailable or obstructed frame actionable.
+  cloned.observationAvailable = patch.observationAvailable ?? original.observationAvailable;
+  cloned.obstructionActive = patch.obstructionActive ?? original.obstructionActive;
+  if (patch.observationAvailable !== undefined || patch.obstructionActive !== undefined) {
+    if (!cloned.observationAvailable || cloned.obstructionActive) {
+      cloned.relativeBrightnessPct = cloned.obstructionActive ? 0 : null;
       cloned.markerObservationUrad = null;
-      cloned.dataValid = false;
-      cloned.trackingState = 'THRESHOLD_EXCEEDED';
-      return cloned;
-    }
-    // Restored availability if previously null
-    if (cloned.relativeBrightnessPct === null) {
-      cloned.relativeBrightnessPct = original.expectedBrightnessPct;
-    }
-    if (cloned.markerObservationUrad === null) {
-      cloned.markerObservationUrad = original.pitchErrUrad;
+    } else {
+      if (cloned.relativeBrightnessPct === null || (original.obstructionActive && cloned.relativeBrightnessPct === 0)) {
+        cloned.relativeBrightnessPct = original.expectedBrightnessPct;
+      }
+      cloned.markerObservationUrad ??= original.pitchErrUrad;
     }
   }
-
-  if (patch.obstructionActive !== undefined) {
-    cloned.obstructionActive = patch.obstructionActive;
-    if (patch.obstructionActive) {
-      cloned.relativeBrightnessPct = 0;
-      cloned.markerObservationUrad = null;
-      cloned.dataValid = false;
-      cloned.trackingState = 'THRESHOLD_EXCEEDED';
-      return cloned;
-    }
-    if (cloned.relativeBrightnessPct === 0 || cloned.relativeBrightnessPct === null) {
-      cloned.relativeBrightnessPct = original.expectedBrightnessPct;
-    }
-    if (cloned.markerObservationUrad === null) {
-      cloned.markerObservationUrad = original.pitchErrUrad;
-    }
-  }
-
-  if (patch.relativeBrightnessPct !== undefined && cloned.observationAvailable && !cloned.obstructionActive) {
+  if (patch.relativeBrightnessPct !== undefined) {
     cloned.relativeBrightnessPct = Math.max(0, Math.min(100, patch.relativeBrightnessPct));
   }
-
-  if (patch.markerObservationUrad !== undefined && cloned.observationAvailable && !cloned.obstructionActive) {
-    cloned.pitchErrUrad = patch.markerObservationUrad;
+  if (patch.markerObservationUrad !== undefined) {
     cloned.markerObservationUrad = patch.markerObservationUrad;
-    cloned.totalAngularErrUrad = Math.round(Math.hypot(cloned.pitchErrUrad, cloned.yawErrUrad) * 10) / 10;
-    cloned.qpdOffsetYUm = Math.round(cloned.pitchErrUrad * focalUmPerUrad * 1.4 * 10) / 10;
-    cloned.expectedMarkerUrad = patch.markerObservationUrad;
   }
 
-  const effBright = cloned.relativeBrightnessPct ?? 0;
-  const brightPenalty = effBright <= 0 ? 24 : 10 * Math.log10(100 / Math.max(5, effBright));
-  const pointingLoss = Math.pow(cloned.totalAngularErrUrad / 135, 2) * 3.8;
-  const scintLoss = cloned.scintillationIndex * 2.1;
-  cloned.rxPowerDbm =
-    Math.round(Math.max(-46, Math.min(-17.5, -18.4 - pointingLoss - scintLoss - brightPenalty)) * 100) /
-    100;
-  cloned.dataValid =
-    cloned.observationAvailable && !cloned.obstructionActive && cloned.rxPowerDbm > -38.5 && effBright >= 15;
+  // A marker-only edit must not regenerate power, validity or tracking state.
+  if (patch.relativeBrightnessPct !== undefined || patch.observationAvailable !== undefined ||
+      patch.obstructionActive !== undefined) {
+    const effBright = cloned.relativeBrightnessPct ?? 0;
+    const brightPenalty = effBright <= 0 ? 24 : 10 * Math.log10(100 / Math.max(5, effBright));
+    const pointingLoss = Math.pow(cloned.totalAngularErrUrad / 135, 2) * 3.8;
+    const scintLoss = cloned.scintillationIndex * 2.1;
+    cloned.rxPowerDbm =
+      Math.round(Math.max(-46, Math.min(-17.5, -18.4 - pointingLoss - scintLoss - brightPenalty)) * 100) /
+      100;
+    cloned.dataValid =
+      cloned.observationAvailable && !cloned.obstructionActive && cloned.rxPowerDbm > -38.5 && effBright >= 15;
 
-  if (cloned.obstructionActive || !cloned.observationAvailable || cloned.totalAngularErrUrad >= 180 || cloned.rxPowerDbm <= -31.0) {
-    cloned.trackingState = 'THRESHOLD_EXCEEDED';
-  } else if (cloned.totalAngularErrUrad >= 95 || effBright < 45) {
-    cloned.trackingState = 'DEGRADED';
-  } else if (cloned.totalAngularErrUrad >= 35 || effBright < 70) {
-    cloned.trackingState = 'TRANSIENT';
-  } else {
-    cloned.trackingState = 'ALIGNED';
+    if (cloned.obstructionActive || !cloned.observationAvailable || cloned.totalAngularErrUrad >= 180 || cloned.rxPowerDbm <= -31.0) {
+      cloned.trackingState = 'THRESHOLD_EXCEEDED';
+    } else if (cloned.totalAngularErrUrad >= 95 || effBright < 45) {
+      cloned.trackingState = 'DEGRADED';
+    } else if (cloned.totalAngularErrUrad >= 35 || effBright < 70) {
+      cloned.trackingState = 'TRANSIENT';
+    } else {
+      cloned.trackingState = 'ALIGNED';
+    }
   }
 
   return cloned;
