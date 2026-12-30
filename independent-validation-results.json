@@ -1,0 +1,5761 @@
+{
+  "schema": "optialign.phase10.independent_validation.v1",
+  "provenance": "INDEPENDENT SYNTHETIC VALIDATION — NOT PHYSICALLY OR FIELD VALIDATED",
+  "summary": {
+    "configVersion": "phase10-independent-v1.0.0",
+    "frozenAtIso": "2026-12-29T00:00:00Z",
+    "executedAtIso": "2026-12-29T08:40:33.725Z",
+    "provenanceLabel": "INDEPENDENT SYNTHETIC VALIDATION — NOT PHYSICALLY OR FIELD VALIDATED",
+    "targetRuleVersion": "optialign-rules-v0.4.0",
+    "primaryReferenceToleranceUrad": 35,
+    "referenceToleranceBasis": "SYNTHETIC SIMULATION ASSUMPTION: No hardware optical bench link-budget calibration file exists in the repository establishing 35.0 urad as physical ground truth. Therefore 35.0 urad is treated strictly as an assumed reference tolerance alongside predefined sensitivity tolerances [20, 25, 30, 35, 50, 75] urad.",
+    "dependenceDisclosure": "Observations within each seed and scenario family share parametric distributions (scenario generators and fixed seed PRNG draws); therefore 95% Wilson score confidence intervals assume nominal independence and may underestimate effective variance across clustered synthetic cases.",
+    "zeroLeakageGuard": {
+      "proxyGuardedEvaluations": 11000,
+      "forbiddenReadAttempts": 0,
+      "allowedFieldsAccessed": [
+        "dataValid",
+        "markerObservationUrad",
+        "observationAvailable",
+        "obstructionActive",
+        "pitchErrUrad",
+        "qpdOffsetXUm",
+        "qpdOffsetYUm",
+        "relativeBrightnessPct",
+        "rxPowerDbm",
+        "scintillationIndex",
+        "tSec",
+        "totalAngularErrUrad",
+        "yawErrUrad"
+      ]
+    },
+    "datasetTotals": {
+      "totalCases": 5500,
+      "uniqueObservableFrames": 5500,
+      "duplicateObservableFrames": 0,
+      "seedsExecuted": [
+        9101,
+        9102,
+        9103,
+        9104,
+        9105
+      ],
+      "scenarioCounts": {
+        "nominal-aligned-clean": 500,
+        "pure-pitch-displacement": 500,
+        "pure-yaw-displacement": 500,
+        "combined-pitch-yaw-displacement": 500,
+        "gaussian-sensor-noise-stress": 500,
+        "sensor-bias-and-drift": 500,
+        "brightness-fluctuation-attenuation": 500,
+        "partial-and-complete-obstruction": 500,
+        "stray-light-and-conflicting-sensors": 500,
+        "missing-and-corrupted-telemetry": 500,
+        "boundary-and-ood-combined": 500
+      }
+    },
+    "methodA": {
+      "sampleCount": 5500,
+      "decisiveCount": 5193,
+      "abstentionCount": 307,
+      "actionableCount": 4000,
+      "holdWarrantedCount": 1780,
+      "correctionWarrantedCount": 2220,
+      "unsafeOrAbsentCount": 1500,
+      "decisionCoverage": {
+        "numerator": 5193,
+        "denominator": 5500,
+        "percent": 94.4,
+        "ciLowPct": 93.8,
+        "ciHighPct": 95,
+        "display": "94.4% (5193/5500) [95% CI: 93.8%-95.0%]"
+      },
+      "actionableDecisionCoverage": {
+        "numerator": 4000,
+        "denominator": 4000,
+        "percent": 100,
+        "ciLowPct": 99.9,
+        "ciHighPct": 100,
+        "display": "100.0% (4000/4000) [95% CI: 99.9%-100.0%]"
+      },
+      "decisiveAccuracy": {
+        "numerator": 1824,
+        "denominator": 5193,
+        "percent": 35.1,
+        "ciLowPct": 33.8,
+        "ciHighPct": 36.4,
+        "display": "35.1% (1824/5193) [95% CI: 33.8%-36.4%]"
+      },
+      "falseCorrectionRate": {
+        "numerator": 307,
+        "denominator": 1780,
+        "percent": 17.2,
+        "ciLowPct": 15.6,
+        "ciHighPct": 19.1,
+        "display": "17.2% (307/1780) [95% CI: 15.6%-19.1%]"
+      },
+      "unsafeCorrectionRate": {
+        "numerator": 501,
+        "denominator": 1500,
+        "percent": 33.4,
+        "ciLowPct": 31.1,
+        "ciHighPct": 35.8,
+        "display": "33.4% (501/1500) [95% CI: 31.1%-35.8%]"
+      },
+      "falseHoldMissedShiftRate": {
+        "numerator": 1869,
+        "denominator": 2220,
+        "percent": 84.2,
+        "ciLowPct": 82.6,
+        "ciHighPct": 85.6,
+        "display": "84.2% (1869/2220) [95% CI: 82.6%-85.6%]"
+      },
+      "conservativeAbstentionRate": {
+        "numerator": 0,
+        "denominator": 2220,
+        "percent": 0,
+        "ciLowPct": 0,
+        "ciHighPct": 0.2,
+        "display": "0.0% (0/2220) [95% CI: 0.0%-0.2%]"
+      },
+      "safeAbstentionRate": {
+        "numerator": 307,
+        "denominator": 1500,
+        "percent": 20.5,
+        "ciLowPct": 18.5,
+        "ciHighPct": 22.6,
+        "display": "20.5% (307/1500) [95% CI: 18.5%-22.6%]"
+      },
+      "unnecessaryAbstentionRate": {
+        "numerator": 0,
+        "denominator": 4000,
+        "percent": 0,
+        "ciLowPct": 0,
+        "ciHighPct": 0.1,
+        "display": "0.0% (0/4000) [95% CI: 0.0%-0.1%]"
+      },
+      "confusionMatrix": {
+        "HOLD_WARRANTED": {
+          "HOLD": 1473,
+          "CORRECTION SUGGESTED": 307,
+          "VERIFY": 0,
+          "INSPECT": 0,
+          "NO DATA": 0
+        },
+        "CORRECTION_WARRANTED": {
+          "HOLD": 1869,
+          "CORRECTION SUGGESTED": 351,
+          "VERIFY": 0,
+          "INSPECT": 0,
+          "NO DATA": 0
+        },
+        "ABSTAIN_UNSAFE_CHANNEL": {
+          "HOLD": 499,
+          "CORRECTION SUGGESTED": 501,
+          "VERIFY": 0,
+          "INSPECT": 0,
+          "NO DATA": 0
+        },
+        "ABSTAIN_TELEMETRY_ABSENT": {
+          "HOLD": 193,
+          "CORRECTION SUGGESTED": 0,
+          "VERIFY": 0,
+          "INSPECT": 0,
+          "NO DATA": 307
+        }
+      }
+    },
+    "methodB": {
+      "sampleCount": 5500,
+      "decisiveCount": 3445,
+      "abstentionCount": 2055,
+      "actionableCount": 4000,
+      "holdWarrantedCount": 1780,
+      "correctionWarrantedCount": 2220,
+      "unsafeOrAbsentCount": 1500,
+      "decisionCoverage": {
+        "numerator": 3445,
+        "denominator": 5500,
+        "percent": 62.6,
+        "ciLowPct": 61.3,
+        "ciHighPct": 63.9,
+        "display": "62.6% (3445/5500) [95% CI: 61.3%-63.9%]"
+      },
+      "actionableDecisionCoverage": {
+        "numerator": 3270,
+        "denominator": 4000,
+        "percent": 81.8,
+        "ciLowPct": 80.5,
+        "ciHighPct": 82.9,
+        "display": "81.8% (3270/4000) [95% CI: 80.5%-82.9%]"
+      },
+      "decisiveAccuracy": {
+        "numerator": 3221,
+        "denominator": 3445,
+        "percent": 93.5,
+        "ciLowPct": 92.6,
+        "ciHighPct": 94.3,
+        "display": "93.5% (3221/3445) [95% CI: 92.6%-94.3%]"
+      },
+      "falseCorrectionRate": {
+        "numerator": 30,
+        "denominator": 1780,
+        "percent": 1.7,
+        "ciLowPct": 1.2,
+        "ciHighPct": 2.4,
+        "display": "1.7% (30/1780) [95% CI: 1.2%-2.4%]"
+      },
+      "unsafeCorrectionRate": {
+        "numerator": 121,
+        "denominator": 1500,
+        "percent": 8.1,
+        "ciLowPct": 6.8,
+        "ciHighPct": 9.6,
+        "display": "8.1% (121/1500) [95% CI: 6.8%-9.6%]"
+      },
+      "falseHoldMissedShiftRate": {
+        "numerator": 19,
+        "denominator": 2220,
+        "percent": 0.9,
+        "ciLowPct": 0.5,
+        "ciHighPct": 1.3,
+        "display": "0.9% (19/2220) [95% CI: 0.5%-1.3%]"
+      },
+      "conservativeAbstentionRate": {
+        "numerator": 417,
+        "denominator": 2220,
+        "percent": 18.8,
+        "ciLowPct": 17.2,
+        "ciHighPct": 20.5,
+        "display": "18.8% (417/2220) [95% CI: 17.2%-20.5%]"
+      },
+      "safeAbstentionRate": {
+        "numerator": 1325,
+        "denominator": 1500,
+        "percent": 88.3,
+        "ciLowPct": 86.6,
+        "ciHighPct": 89.9,
+        "display": "88.3% (1325/1500) [95% CI: 86.6%-89.9%]"
+      },
+      "unnecessaryAbstentionRate": {
+        "numerator": 730,
+        "denominator": 4000,
+        "percent": 18.3,
+        "ciLowPct": 17.1,
+        "ciHighPct": 19.5,
+        "display": "18.3% (730/4000) [95% CI: 17.1%-19.5%]"
+      },
+      "confusionMatrix": {
+        "HOLD_WARRANTED": {
+          "HOLD": 1437,
+          "CORRECTION SUGGESTED": 30,
+          "VERIFY": 287,
+          "INSPECT": 26,
+          "NO DATA": 0
+        },
+        "CORRECTION_WARRANTED": {
+          "HOLD": 19,
+          "CORRECTION SUGGESTED": 1784,
+          "VERIFY": 80,
+          "INSPECT": 337,
+          "NO DATA": 0
+        },
+        "ABSTAIN_UNSAFE_CHANNEL": {
+          "HOLD": 54,
+          "CORRECTION SUGGESTED": 121,
+          "VERIFY": 86,
+          "INSPECT": 739,
+          "NO DATA": 0
+        },
+        "ABSTAIN_TELEMETRY_ABSENT": {
+          "HOLD": 0,
+          "CORRECTION SUGGESTED": 0,
+          "VERIFY": 0,
+          "INSPECT": 68,
+          "NO DATA": 432
+        }
+      }
+    },
+    "scenarioBreakdown": [
+      {
+        "key": "nominal-aligned-clean",
+        "label": "Nominal Aligned (Noisy Sensor)",
+        "totalCases": 500,
+        "holdWarranted": 500,
+        "correctionWarranted": 0,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 500,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 500,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 500,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 500,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "pure-pitch-displacement",
+        "label": "Pure Pitch Displacement",
+        "totalCases": 500,
+        "holdWarranted": 125,
+        "correctionWarranted": 375,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 125,
+          "correctionWarrantedCount": 375,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 125,
+            "denominator": 500,
+            "percent": 25,
+            "ciLowPct": 21.4,
+            "ciHighPct": 29,
+            "display": "25.0% (125/500) [95% CI: 21.4%-29.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 125,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 3,
+            "display": "0.0% (0/125) [95% CI: 0.0%-3.0%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 375,
+            "denominator": 375,
+            "percent": 100,
+            "ciLowPct": 99,
+            "ciHighPct": 100,
+            "display": "100.0% (375/375) [95% CI: 99.0%-100.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 375,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1,
+            "display": "0.0% (0/375) [95% CI: 0.0%-1.0%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 125,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 375,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 125,
+          "correctionWarrantedCount": 375,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 496,
+            "denominator": 500,
+            "percent": 99.2,
+            "ciLowPct": 98,
+            "ciHighPct": 99.7,
+            "display": "99.2% (496/500) [95% CI: 98.0%-99.7%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 4,
+            "denominator": 125,
+            "percent": 3.2,
+            "ciLowPct": 1.3,
+            "ciHighPct": 7.9,
+            "display": "3.2% (4/125) [95% CI: 1.3%-7.9%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 375,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1,
+            "display": "0.0% (0/375) [95% CI: 0.0%-1.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 375,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1,
+            "display": "0.0% (0/375) [95% CI: 0.0%-1.0%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 121,
+              "CORRECTION SUGGESTED": 4,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 375,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "pure-yaw-displacement",
+        "label": "Pure Yaw Displacement (1D Blind Spot)",
+        "totalCases": 500,
+        "holdWarranted": 100,
+        "correctionWarranted": 400,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 100,
+          "correctionWarrantedCount": 400,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 100,
+            "denominator": 500,
+            "percent": 20,
+            "ciLowPct": 16.7,
+            "ciHighPct": 23.7,
+            "display": "20.0% (100/500) [95% CI: 16.7%-23.7%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 100,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 3.7,
+            "display": "0.0% (0/100) [95% CI: 0.0%-3.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 400,
+            "denominator": 400,
+            "percent": 100,
+            "ciLowPct": 99,
+            "ciHighPct": 100,
+            "display": "100.0% (400/400) [95% CI: 99.0%-100.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 400,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1,
+            "display": "0.0% (0/400) [95% CI: 0.0%-1.0%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 100,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 400,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 210,
+          "abstentionCount": 290,
+          "actionableCount": 500,
+          "holdWarrantedCount": 100,
+          "correctionWarrantedCount": 400,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 210,
+            "denominator": 500,
+            "percent": 42,
+            "ciLowPct": 37.8,
+            "ciHighPct": 46.4,
+            "display": "42.0% (210/500) [95% CI: 37.8%-46.4%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 210,
+            "denominator": 500,
+            "percent": 42,
+            "ciLowPct": 37.8,
+            "ciHighPct": 46.4,
+            "display": "42.0% (210/500) [95% CI: 37.8%-46.4%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 210,
+            "denominator": 210,
+            "percent": 100,
+            "ciLowPct": 98.2,
+            "ciHighPct": 100,
+            "display": "100.0% (210/210) [95% CI: 98.2%-100.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 100,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 3.7,
+            "display": "0.0% (0/100) [95% CI: 0.0%-3.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 400,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1,
+            "display": "0.0% (0/400) [95% CI: 0.0%-1.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 290,
+            "denominator": 400,
+            "percent": 72.5,
+            "ciLowPct": 67.9,
+            "ciHighPct": 76.6,
+            "display": "72.5% (290/400) [95% CI: 67.9%-76.6%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 290,
+            "denominator": 500,
+            "percent": 58,
+            "ciLowPct": 53.6,
+            "ciHighPct": 62.2,
+            "display": "58.0% (290/500) [95% CI: 53.6%-62.2%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 100,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 110,
+              "VERIFY": 0,
+              "INSPECT": 290,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "combined-pitch-yaw-displacement",
+        "label": "Combined Pitch + Yaw Displacement",
+        "totalCases": 500,
+        "holdWarranted": 100,
+        "correctionWarranted": 400,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 100,
+          "correctionWarrantedCount": 400,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 100,
+            "denominator": 500,
+            "percent": 20,
+            "ciLowPct": 16.7,
+            "ciHighPct": 23.7,
+            "display": "20.0% (100/500) [95% CI: 16.7%-23.7%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 100,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 3.7,
+            "display": "0.0% (0/100) [95% CI: 0.0%-3.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 400,
+            "denominator": 400,
+            "percent": 100,
+            "ciLowPct": 99,
+            "ciHighPct": 100,
+            "display": "100.0% (400/400) [95% CI: 99.0%-100.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 400,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1,
+            "display": "0.0% (0/400) [95% CI: 0.0%-1.0%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 100,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 400,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 100,
+          "correctionWarrantedCount": 400,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 100,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 3.7,
+            "display": "0.0% (0/100) [95% CI: 0.0%-3.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 400,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1,
+            "display": "0.0% (0/400) [95% CI: 0.0%-1.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 400,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1,
+            "display": "0.0% (0/400) [95% CI: 0.0%-1.0%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 100,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 400,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "gaussian-sensor-noise-stress",
+        "label": "Gaussian Measurement Noise Sweep",
+        "totalCases": 500,
+        "holdWarranted": 250,
+        "correctionWarranted": 250,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 250,
+          "correctionWarrantedCount": 250,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 249,
+            "denominator": 500,
+            "percent": 49.8,
+            "ciLowPct": 45.4,
+            "ciHighPct": 54.2,
+            "display": "49.8% (249/500) [95% CI: 45.4%-54.2%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 6,
+            "denominator": 250,
+            "percent": 2.4,
+            "ciLowPct": 1.1,
+            "ciHighPct": 5.1,
+            "display": "2.4% (6/250) [95% CI: 1.1%-5.1%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 245,
+            "denominator": 250,
+            "percent": 98,
+            "ciLowPct": 95.4,
+            "ciHighPct": 99.1,
+            "display": "98.0% (245/250) [95% CI: 95.4%-99.1%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 250,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.5,
+            "display": "0.0% (0/250) [95% CI: 0.0%-1.5%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 244,
+              "CORRECTION SUGGESTED": 6,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 245,
+              "CORRECTION SUGGESTED": 5,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 485,
+          "abstentionCount": 15,
+          "actionableCount": 500,
+          "holdWarrantedCount": 250,
+          "correctionWarrantedCount": 250,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 485,
+            "denominator": 500,
+            "percent": 97,
+            "ciLowPct": 95.1,
+            "ciHighPct": 98.2,
+            "display": "97.0% (485/500) [95% CI: 95.1%-98.2%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 485,
+            "denominator": 500,
+            "percent": 97,
+            "ciLowPct": 95.1,
+            "ciHighPct": 98.2,
+            "display": "97.0% (485/500) [95% CI: 95.1%-98.2%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 467,
+            "denominator": 485,
+            "percent": 96.3,
+            "ciLowPct": 94.2,
+            "ciHighPct": 97.6,
+            "display": "96.3% (467/485) [95% CI: 94.2%-97.6%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 15,
+            "denominator": 250,
+            "percent": 6,
+            "ciLowPct": 3.7,
+            "ciHighPct": 9.7,
+            "display": "6.0% (15/250) [95% CI: 3.7%-9.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 3,
+            "denominator": 250,
+            "percent": 1.2,
+            "ciLowPct": 0.4,
+            "ciHighPct": 3.5,
+            "display": "1.2% (3/250) [95% CI: 0.4%-3.5%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 9,
+            "denominator": 250,
+            "percent": 3.6,
+            "ciLowPct": 1.9,
+            "ciHighPct": 6.7,
+            "display": "3.6% (9/250) [95% CI: 1.9%-6.7%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 15,
+            "denominator": 500,
+            "percent": 3,
+            "ciLowPct": 1.8,
+            "ciHighPct": 4.9,
+            "display": "3.0% (15/500) [95% CI: 1.8%-4.9%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 229,
+              "CORRECTION SUGGESTED": 15,
+              "VERIFY": 6,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 3,
+              "CORRECTION SUGGESTED": 238,
+              "VERIFY": 0,
+              "INSPECT": 9,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "sensor-bias-and-drift",
+        "label": "Sensor Bias & Slow Drift",
+        "totalCases": 500,
+        "holdWarranted": 250,
+        "correctionWarranted": 250,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 250,
+          "correctionWarrantedCount": 250,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 261,
+            "denominator": 500,
+            "percent": 52.2,
+            "ciLowPct": 47.8,
+            "ciHighPct": 56.5,
+            "display": "52.2% (261/500) [95% CI: 47.8%-56.5%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 23,
+            "denominator": 250,
+            "percent": 9.2,
+            "ciLowPct": 6.2,
+            "ciHighPct": 13.4,
+            "display": "9.2% (23/250) [95% CI: 6.2%-13.4%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 216,
+            "denominator": 250,
+            "percent": 86.4,
+            "ciLowPct": 81.6,
+            "ciHighPct": 90.1,
+            "display": "86.4% (216/250) [95% CI: 81.6%-90.1%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 250,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.5,
+            "display": "0.0% (0/250) [95% CI: 0.0%-1.5%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 227,
+              "CORRECTION SUGGESTED": 23,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 216,
+              "CORRECTION SUGGESTED": 34,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 474,
+          "abstentionCount": 26,
+          "actionableCount": 500,
+          "holdWarrantedCount": 250,
+          "correctionWarrantedCount": 250,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 474,
+            "denominator": 500,
+            "percent": 94.8,
+            "ciLowPct": 92.5,
+            "ciHighPct": 96.4,
+            "display": "94.8% (474/500) [95% CI: 92.5%-96.4%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 474,
+            "denominator": 500,
+            "percent": 94.8,
+            "ciLowPct": 92.5,
+            "ciHighPct": 96.4,
+            "display": "94.8% (474/500) [95% CI: 92.5%-96.4%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 463,
+            "denominator": 474,
+            "percent": 97.7,
+            "ciLowPct": 95.9,
+            "ciHighPct": 98.7,
+            "display": "97.7% (463/474) [95% CI: 95.9%-98.7%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 11,
+            "denominator": 250,
+            "percent": 4.4,
+            "ciLowPct": 2.5,
+            "ciHighPct": 7.7,
+            "display": "4.4% (11/250) [95% CI: 2.5%-7.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 250,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.5,
+            "display": "0.0% (0/250) [95% CI: 0.0%-1.5%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 3,
+            "denominator": 250,
+            "percent": 1.2,
+            "ciLowPct": 0.4,
+            "ciHighPct": 3.5,
+            "display": "1.2% (3/250) [95% CI: 0.4%-3.5%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 26,
+            "denominator": 500,
+            "percent": 5.2,
+            "ciLowPct": 3.6,
+            "ciHighPct": 7.5,
+            "display": "5.2% (26/500) [95% CI: 3.6%-7.5%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 216,
+              "CORRECTION SUGGESTED": 11,
+              "VERIFY": 23,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 247,
+              "VERIFY": 3,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "brightness-fluctuation-attenuation",
+        "label": "Brightness Fluctuation & Attenuation",
+        "totalCases": 500,
+        "holdWarranted": 250,
+        "correctionWarranted": 250,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 250,
+          "correctionWarrantedCount": 250,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 252,
+            "denominator": 500,
+            "percent": 50.4,
+            "ciLowPct": 46,
+            "ciHighPct": 54.8,
+            "display": "50.4% (252/500) [95% CI: 46.0%-54.8%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 155,
+            "denominator": 250,
+            "percent": 62,
+            "ciLowPct": 55.8,
+            "ciHighPct": 67.8,
+            "display": "62.0% (155/250) [95% CI: 55.8%-67.8%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 93,
+            "denominator": 250,
+            "percent": 37.2,
+            "ciLowPct": 31.4,
+            "ciHighPct": 43.3,
+            "display": "37.2% (93/250) [95% CI: 31.4%-43.3%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 250,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.5,
+            "display": "0.0% (0/250) [95% CI: 0.0%-1.5%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 95,
+              "CORRECTION SUGGESTED": 155,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 93,
+              "CORRECTION SUGGESTED": 157,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 329,
+          "abstentionCount": 171,
+          "actionableCount": 500,
+          "holdWarrantedCount": 250,
+          "correctionWarrantedCount": 250,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 329,
+            "denominator": 500,
+            "percent": 65.8,
+            "ciLowPct": 61.5,
+            "ciHighPct": 69.8,
+            "display": "65.8% (329/500) [95% CI: 61.5%-69.8%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 329,
+            "denominator": 500,
+            "percent": 65.8,
+            "ciLowPct": 61.5,
+            "ciHighPct": 69.8,
+            "display": "65.8% (329/500) [95% CI: 61.5%-69.8%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 329,
+            "denominator": 329,
+            "percent": 100,
+            "ciLowPct": 98.8,
+            "ciHighPct": 100,
+            "display": "100.0% (329/329) [95% CI: 98.8%-100.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 250,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.5,
+            "display": "0.0% (0/250) [95% CI: 0.0%-1.5%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 250,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.5,
+            "display": "0.0% (0/250) [95% CI: 0.0%-1.5%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 16,
+            "denominator": 250,
+            "percent": 6.4,
+            "ciLowPct": 4,
+            "ciHighPct": 10.1,
+            "display": "6.4% (16/250) [95% CI: 4.0%-10.1%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 171,
+            "denominator": 500,
+            "percent": 34.2,
+            "ciLowPct": 30.2,
+            "ciHighPct": 38.5,
+            "display": "34.2% (171/500) [95% CI: 30.2%-38.5%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 95,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 144,
+              "INSPECT": 11,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 234,
+              "VERIFY": 8,
+              "INSPECT": 8,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "partial-and-complete-obstruction",
+        "label": "Partial & Complete Obstruction",
+        "totalCases": 500,
+        "holdWarranted": 0,
+        "correctionWarranted": 0,
+        "unsafeOrAbsent": 500,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 0,
+          "holdWarrantedCount": 0,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 500,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "decisiveAccuracy": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 500,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 89,
+          "abstentionCount": 411,
+          "actionableCount": 0,
+          "holdWarrantedCount": 0,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 500,
+          "decisionCoverage": {
+            "numerator": 89,
+            "denominator": 500,
+            "percent": 17.8,
+            "ciLowPct": 14.7,
+            "ciHighPct": 21.4,
+            "display": "17.8% (89/500) [95% CI: 14.7%-21.4%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "decisiveAccuracy": {
+            "numerator": 0,
+            "denominator": 89,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 4.1,
+            "display": "0.0% (0/89) [95% CI: 0.0%-4.1%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 89,
+            "denominator": 500,
+            "percent": 17.8,
+            "ciLowPct": 14.7,
+            "ciHighPct": 21.4,
+            "display": "17.8% (89/500) [95% CI: 14.7%-21.4%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 411,
+            "denominator": 500,
+            "percent": 82.2,
+            "ciLowPct": 78.6,
+            "ciHighPct": 85.3,
+            "display": "82.2% (411/500) [95% CI: 78.6%-85.3%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 89,
+              "VERIFY": 83,
+              "INSPECT": 328,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "stray-light-and-conflicting-sensors",
+        "label": "Stray-Light & Conflicting Sensors",
+        "totalCases": 500,
+        "holdWarranted": 0,
+        "correctionWarranted": 0,
+        "unsafeOrAbsent": 500,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 0,
+          "holdWarrantedCount": 0,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 500,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "decisiveAccuracy": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 1,
+            "denominator": 500,
+            "percent": 0.2,
+            "ciLowPct": 0,
+            "ciHighPct": 1.1,
+            "display": "0.2% (1/500) [95% CI: 0.0%-1.1%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 499,
+              "CORRECTION SUGGESTED": 1,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 86,
+          "abstentionCount": 414,
+          "actionableCount": 0,
+          "holdWarrantedCount": 0,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 500,
+          "decisionCoverage": {
+            "numerator": 86,
+            "denominator": 500,
+            "percent": 17.2,
+            "ciLowPct": 14.1,
+            "ciHighPct": 20.8,
+            "display": "17.2% (86/500) [95% CI: 14.1%-20.8%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "decisiveAccuracy": {
+            "numerator": 0,
+            "denominator": 86,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 4.3,
+            "display": "0.0% (0/86) [95% CI: 0.0%-4.3%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 32,
+            "denominator": 500,
+            "percent": 6.4,
+            "ciLowPct": 4.6,
+            "ciHighPct": 8.9,
+            "display": "6.4% (32/500) [95% CI: 4.6%-8.9%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 414,
+            "denominator": 500,
+            "percent": 82.8,
+            "ciLowPct": 79.2,
+            "ciHighPct": 85.9,
+            "display": "82.8% (414/500) [95% CI: 79.2%-85.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 54,
+              "CORRECTION SUGGESTED": 32,
+              "VERIFY": 3,
+              "INSPECT": 411,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "missing-and-corrupted-telemetry",
+        "label": "Missing & Corrupted Telemetry",
+        "totalCases": 500,
+        "holdWarranted": 0,
+        "correctionWarranted": 0,
+        "unsafeOrAbsent": 500,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 193,
+          "abstentionCount": 307,
+          "actionableCount": 0,
+          "holdWarrantedCount": 0,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 500,
+          "decisionCoverage": {
+            "numerator": 193,
+            "denominator": 500,
+            "percent": 38.6,
+            "ciLowPct": 34.4,
+            "ciHighPct": 42.9,
+            "display": "38.6% (193/500) [95% CI: 34.4%-42.9%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "decisiveAccuracy": {
+            "numerator": 0,
+            "denominator": 193,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 2,
+            "display": "0.0% (0/193) [95% CI: 0.0%-2.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 307,
+            "denominator": 500,
+            "percent": 61.4,
+            "ciLowPct": 57.1,
+            "ciHighPct": 65.6,
+            "display": "61.4% (307/500) [95% CI: 57.1%-65.6%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 193,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 307
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 0,
+          "abstentionCount": 500,
+          "actionableCount": 0,
+          "holdWarrantedCount": 0,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 500,
+          "decisionCoverage": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "decisiveAccuracy": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 68,
+              "NO DATA": 432
+            }
+          }
+        }
+      },
+      {
+        "key": "boundary-and-ood-combined",
+        "label": "Boundary & Combined OOD Disturbances",
+        "totalCases": 500,
+        "holdWarranted": 205,
+        "correctionWarranted": 295,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 500,
+          "decisiveCount": 500,
+          "abstentionCount": 0,
+          "actionableCount": 500,
+          "holdWarrantedCount": 205,
+          "correctionWarrantedCount": 295,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 500,
+            "denominator": 500,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (500/500) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 237,
+            "denominator": 500,
+            "percent": 47.4,
+            "ciLowPct": 43.1,
+            "ciHighPct": 51.8,
+            "display": "47.4% (237/500) [95% CI: 43.1%-51.8%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 123,
+            "denominator": 205,
+            "percent": 60,
+            "ciLowPct": 53.2,
+            "ciHighPct": 66.5,
+            "display": "60.0% (123/205) [95% CI: 53.2%-66.5%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 140,
+            "denominator": 295,
+            "percent": 47.5,
+            "ciLowPct": 41.8,
+            "ciHighPct": 53.2,
+            "display": "47.5% (140/295) [95% CI: 41.8%-53.2%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 295,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.3,
+            "display": "0.0% (0/295) [95% CI: 0.0%-1.3%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 500,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/500) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 82,
+              "CORRECTION SUGGESTED": 123,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 140,
+              "CORRECTION SUGGESTED": 155,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 500,
+          "decisiveCount": 272,
+          "abstentionCount": 228,
+          "actionableCount": 500,
+          "holdWarrantedCount": 205,
+          "correctionWarrantedCount": 295,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 272,
+            "denominator": 500,
+            "percent": 54.4,
+            "ciLowPct": 50,
+            "ciHighPct": 58.7,
+            "display": "54.4% (272/500) [95% CI: 50.0%-58.7%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 272,
+            "denominator": 500,
+            "percent": 54.4,
+            "ciLowPct": 50,
+            "ciHighPct": 58.7,
+            "display": "54.4% (272/500) [95% CI: 50.0%-58.7%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 256,
+            "denominator": 272,
+            "percent": 94.1,
+            "ciLowPct": 90.7,
+            "ciHighPct": 96.3,
+            "display": "94.1% (256/272) [95% CI: 90.7%-96.3%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 205,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.8,
+            "display": "0.0% (0/205) [95% CI: 0.0%-1.8%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 16,
+            "denominator": 295,
+            "percent": 5.4,
+            "ciLowPct": 3.4,
+            "ciHighPct": 8.6,
+            "display": "5.4% (16/295) [95% CI: 3.4%-8.6%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 99,
+            "denominator": 295,
+            "percent": 33.6,
+            "ciLowPct": 28.4,
+            "ciHighPct": 39.1,
+            "display": "33.6% (99/295) [95% CI: 28.4%-39.1%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 228,
+            "denominator": 500,
+            "percent": 45.6,
+            "ciLowPct": 41.3,
+            "ciHighPct": 50,
+            "display": "45.6% (228/500) [95% CI: 41.3%-50.0%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 76,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 114,
+              "INSPECT": 15,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 16,
+              "CORRECTION SUGGESTED": 180,
+              "VERIFY": 69,
+              "INSPECT": 30,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      }
+    ],
+    "noiseTierBreakdown": [
+      {
+        "key": "zero-noise",
+        "label": "zero-noise",
+        "totalCases": 226,
+        "holdWarranted": 176,
+        "correctionWarranted": 50,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 226,
+          "decisiveCount": 226,
+          "abstentionCount": 0,
+          "actionableCount": 226,
+          "holdWarrantedCount": 176,
+          "correctionWarrantedCount": 50,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 226,
+            "denominator": 226,
+            "percent": 100,
+            "ciLowPct": 98.3,
+            "ciHighPct": 100,
+            "display": "100.0% (226/226) [95% CI: 98.3%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 226,
+            "denominator": 226,
+            "percent": 100,
+            "ciLowPct": 98.3,
+            "ciHighPct": 100,
+            "display": "100.0% (226/226) [95% CI: 98.3%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 176,
+            "denominator": 226,
+            "percent": 77.9,
+            "ciLowPct": 72,
+            "ciHighPct": 82.8,
+            "display": "77.9% (176/226) [95% CI: 72.0%-82.8%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 176,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 2.1,
+            "display": "0.0% (0/176) [95% CI: 0.0%-2.1%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 50,
+            "denominator": 50,
+            "percent": 100,
+            "ciLowPct": 92.9,
+            "ciHighPct": 100,
+            "display": "100.0% (50/50) [95% CI: 92.9%-100.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 50,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 7.1,
+            "display": "0.0% (0/50) [95% CI: 0.0%-7.1%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 226,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.7,
+            "display": "0.0% (0/226) [95% CI: 0.0%-1.7%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 176,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 50,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 226,
+          "decisiveCount": 226,
+          "abstentionCount": 0,
+          "actionableCount": 226,
+          "holdWarrantedCount": 176,
+          "correctionWarrantedCount": 50,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 226,
+            "denominator": 226,
+            "percent": 100,
+            "ciLowPct": 98.3,
+            "ciHighPct": 100,
+            "display": "100.0% (226/226) [95% CI: 98.3%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 226,
+            "denominator": 226,
+            "percent": 100,
+            "ciLowPct": 98.3,
+            "ciHighPct": 100,
+            "display": "100.0% (226/226) [95% CI: 98.3%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 226,
+            "denominator": 226,
+            "percent": 100,
+            "ciLowPct": 98.3,
+            "ciHighPct": 100,
+            "display": "100.0% (226/226) [95% CI: 98.3%-100.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 176,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 2.1,
+            "display": "0.0% (0/176) [95% CI: 0.0%-2.1%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 50,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 7.1,
+            "display": "0.0% (0/50) [95% CI: 0.0%-7.1%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 50,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 7.1,
+            "display": "0.0% (0/50) [95% CI: 0.0%-7.1%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 226,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.7,
+            "display": "0.0% (0/226) [95% CI: 0.0%-1.7%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 176,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 50,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "low-noise",
+        "label": "low-noise",
+        "totalCases": 1715,
+        "holdWarranted": 708,
+        "correctionWarranted": 1007,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 1715,
+          "decisiveCount": 1715,
+          "abstentionCount": 0,
+          "actionableCount": 1715,
+          "holdWarrantedCount": 708,
+          "correctionWarrantedCount": 1007,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 1715,
+            "denominator": 1715,
+            "percent": 100,
+            "ciLowPct": 99.8,
+            "ciHighPct": 100,
+            "display": "100.0% (1715/1715) [95% CI: 99.8%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 1715,
+            "denominator": 1715,
+            "percent": 100,
+            "ciLowPct": 99.8,
+            "ciHighPct": 100,
+            "display": "100.0% (1715/1715) [95% CI: 99.8%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 739,
+            "denominator": 1715,
+            "percent": 43.1,
+            "ciLowPct": 40.8,
+            "ciHighPct": 45.4,
+            "display": "43.1% (739/1715) [95% CI: 40.8%-45.4%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 41,
+            "denominator": 708,
+            "percent": 5.8,
+            "ciLowPct": 4.3,
+            "ciHighPct": 7.8,
+            "display": "5.8% (41/708) [95% CI: 4.3%-7.8%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 935,
+            "denominator": 1007,
+            "percent": 92.9,
+            "ciLowPct": 91.1,
+            "ciHighPct": 94.3,
+            "display": "92.9% (935/1007) [95% CI: 91.1%-94.3%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 1007,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.4,
+            "display": "0.0% (0/1007) [95% CI: 0.0%-0.4%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 1715,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.2,
+            "display": "0.0% (0/1715) [95% CI: 0.0%-0.2%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 667,
+              "CORRECTION SUGGESTED": 41,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 935,
+              "CORRECTION SUGGESTED": 72,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 1715,
+          "decisiveCount": 1312,
+          "abstentionCount": 403,
+          "actionableCount": 1715,
+          "holdWarrantedCount": 708,
+          "correctionWarrantedCount": 1007,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 1312,
+            "denominator": 1715,
+            "percent": 76.5,
+            "ciLowPct": 74.4,
+            "ciHighPct": 78.4,
+            "display": "76.5% (1312/1715) [95% CI: 74.4%-78.4%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 1312,
+            "denominator": 1715,
+            "percent": 76.5,
+            "ciLowPct": 74.4,
+            "ciHighPct": 78.4,
+            "display": "76.5% (1312/1715) [95% CI: 74.4%-78.4%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 1296,
+            "denominator": 1312,
+            "percent": 98.8,
+            "ciLowPct": 98,
+            "ciHighPct": 99.2,
+            "display": "98.8% (1296/1312) [95% CI: 98.0%-99.2%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 1,
+            "denominator": 708,
+            "percent": 0.1,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.1% (1/708) [95% CI: 0.0%-0.8%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 15,
+            "denominator": 1007,
+            "percent": 1.5,
+            "ciLowPct": 0.9,
+            "ciHighPct": 2.4,
+            "display": "1.5% (15/1007) [95% CI: 0.9%-2.4%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 359,
+            "denominator": 1007,
+            "percent": 35.7,
+            "ciLowPct": 32.8,
+            "ciHighPct": 38.7,
+            "display": "35.7% (359/1007) [95% CI: 32.8%-38.7%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 403,
+            "denominator": 1715,
+            "percent": 23.5,
+            "ciLowPct": 21.6,
+            "ciHighPct": 25.6,
+            "display": "23.5% (403/1715) [95% CI: 21.6%-25.6%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 663,
+              "CORRECTION SUGGESTED": 1,
+              "VERIFY": 30,
+              "INSPECT": 14,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 15,
+              "CORRECTION SUGGESTED": 633,
+              "VERIFY": 41,
+              "INSPECT": 318,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "moderate-noise",
+        "label": "moderate-noise",
+        "totalCases": 1609,
+        "holdWarranted": 671,
+        "correctionWarranted": 938,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 1609,
+          "decisiveCount": 1609,
+          "abstentionCount": 0,
+          "actionableCount": 1609,
+          "holdWarrantedCount": 671,
+          "correctionWarrantedCount": 938,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 1609,
+            "denominator": 1609,
+            "percent": 100,
+            "ciLowPct": 99.8,
+            "ciHighPct": 100,
+            "display": "100.0% (1609/1609) [95% CI: 99.8%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 1609,
+            "denominator": 1609,
+            "percent": 100,
+            "ciLowPct": 99.8,
+            "ciHighPct": 100,
+            "display": "100.0% (1609/1609) [95% CI: 99.8%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 685,
+            "denominator": 1609,
+            "percent": 42.6,
+            "ciLowPct": 40.2,
+            "ciHighPct": 45,
+            "display": "42.6% (685/1609) [95% CI: 40.2%-45.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 178,
+            "denominator": 671,
+            "percent": 26.5,
+            "ciLowPct": 23.3,
+            "ciHighPct": 30,
+            "display": "26.5% (178/671) [95% CI: 23.3%-30.0%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 746,
+            "denominator": 938,
+            "percent": 79.5,
+            "ciLowPct": 76.8,
+            "ciHighPct": 82,
+            "display": "79.5% (746/938) [95% CI: 76.8%-82.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 938,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.4,
+            "display": "0.0% (0/938) [95% CI: 0.0%-0.4%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 1609,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.2,
+            "display": "0.0% (0/1609) [95% CI: 0.0%-0.2%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 493,
+              "CORRECTION SUGGESTED": 178,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 746,
+              "CORRECTION SUGGESTED": 192,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 1609,
+          "decisiveCount": 1409,
+          "abstentionCount": 200,
+          "actionableCount": 1609,
+          "holdWarrantedCount": 671,
+          "correctionWarrantedCount": 938,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 1409,
+            "denominator": 1609,
+            "percent": 87.6,
+            "ciLowPct": 85.9,
+            "ciHighPct": 89.1,
+            "display": "87.6% (1409/1609) [95% CI: 85.9%-89.1%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 1409,
+            "denominator": 1609,
+            "percent": 87.6,
+            "ciLowPct": 85.9,
+            "ciHighPct": 89.1,
+            "display": "87.6% (1409/1609) [95% CI: 85.9%-89.1%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 1395,
+            "denominator": 1409,
+            "percent": 99,
+            "ciLowPct": 98.3,
+            "ciHighPct": 99.4,
+            "display": "99.0% (1395/1409) [95% CI: 98.3%-99.4%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 14,
+            "denominator": 671,
+            "percent": 2.1,
+            "ciLowPct": 1.2,
+            "ciHighPct": 3.5,
+            "display": "2.1% (14/671) [95% CI: 1.2%-3.5%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 938,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.4,
+            "display": "0.0% (0/938) [95% CI: 0.0%-0.4%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 22,
+            "denominator": 938,
+            "percent": 2.3,
+            "ciLowPct": 1.6,
+            "ciHighPct": 3.5,
+            "display": "2.3% (22/938) [95% CI: 1.6%-3.5%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 200,
+            "denominator": 1609,
+            "percent": 12.4,
+            "ciLowPct": 10.9,
+            "ciHighPct": 14.1,
+            "display": "12.4% (200/1609) [95% CI: 10.9%-14.1%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 479,
+              "CORRECTION SUGGESTED": 14,
+              "VERIFY": 167,
+              "INSPECT": 11,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 916,
+              "VERIFY": 11,
+              "INSPECT": 11,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "high-noise",
+        "label": "high-noise",
+        "totalCases": 450,
+        "holdWarranted": 225,
+        "correctionWarranted": 225,
+        "unsafeOrAbsent": 0,
+        "methodA": {
+          "sampleCount": 450,
+          "decisiveCount": 450,
+          "abstentionCount": 0,
+          "actionableCount": 450,
+          "holdWarrantedCount": 225,
+          "correctionWarrantedCount": 225,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 450,
+            "denominator": 450,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (450/450) [95% CI: 99.2%-100.0%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 450,
+            "denominator": 450,
+            "percent": 100,
+            "ciLowPct": 99.2,
+            "ciHighPct": 100,
+            "display": "100.0% (450/450) [95% CI: 99.2%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 224,
+            "denominator": 450,
+            "percent": 49.8,
+            "ciLowPct": 45.2,
+            "ciHighPct": 54.4,
+            "display": "49.8% (224/450) [95% CI: 45.2%-54.4%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 88,
+            "denominator": 225,
+            "percent": 39.1,
+            "ciLowPct": 33,
+            "ciHighPct": 45.6,
+            "display": "39.1% (88/225) [95% CI: 33.0%-45.6%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 138,
+            "denominator": 225,
+            "percent": 61.3,
+            "ciLowPct": 54.8,
+            "ciHighPct": 67.5,
+            "display": "61.3% (138/225) [95% CI: 54.8%-67.5%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 225,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 1.7,
+            "display": "0.0% (0/225) [95% CI: 0.0%-1.7%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 450,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.8,
+            "display": "0.0% (0/450) [95% CI: 0.0%-0.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 137,
+              "CORRECTION SUGGESTED": 88,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 138,
+              "CORRECTION SUGGESTED": 87,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 450,
+          "decisiveCount": 323,
+          "abstentionCount": 127,
+          "actionableCount": 450,
+          "holdWarrantedCount": 225,
+          "correctionWarrantedCount": 225,
+          "unsafeOrAbsentCount": 0,
+          "decisionCoverage": {
+            "numerator": 323,
+            "denominator": 450,
+            "percent": 71.8,
+            "ciLowPct": 67.4,
+            "ciHighPct": 75.7,
+            "display": "71.8% (323/450) [95% CI: 67.4%-75.7%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 323,
+            "denominator": 450,
+            "percent": 71.8,
+            "ciLowPct": 67.4,
+            "ciHighPct": 75.7,
+            "display": "71.8% (323/450) [95% CI: 67.4%-75.7%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 304,
+            "denominator": 323,
+            "percent": 94.1,
+            "ciLowPct": 91,
+            "ciHighPct": 96.2,
+            "display": "94.1% (304/323) [95% CI: 91.0%-96.2%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 15,
+            "denominator": 225,
+            "percent": 6.7,
+            "ciLowPct": 4.1,
+            "ciHighPct": 10.7,
+            "display": "6.7% (15/225) [95% CI: 4.1%-10.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 4,
+            "denominator": 225,
+            "percent": 1.8,
+            "ciLowPct": 0.7,
+            "ciHighPct": 4.5,
+            "display": "1.8% (4/225) [95% CI: 0.7%-4.5%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 36,
+            "denominator": 225,
+            "percent": 16,
+            "ciLowPct": 11.8,
+            "ciHighPct": 21.4,
+            "display": "16.0% (36/225) [95% CI: 11.8%-21.4%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 127,
+            "denominator": 450,
+            "percent": 28.2,
+            "ciLowPct": 24.3,
+            "ciHighPct": 32.6,
+            "display": "28.2% (127/450) [95% CI: 24.3%-32.6%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 119,
+              "CORRECTION SUGGESTED": 15,
+              "VERIFY": 90,
+              "INSPECT": 1,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 4,
+              "CORRECTION SUGGESTED": 185,
+              "VERIFY": 28,
+              "INSPECT": 8,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            }
+          }
+        }
+      },
+      {
+        "key": "corrupt-or-conflict",
+        "label": "corrupt-or-conflict",
+        "totalCases": 1500,
+        "holdWarranted": 0,
+        "correctionWarranted": 0,
+        "unsafeOrAbsent": 1500,
+        "methodA": {
+          "sampleCount": 1500,
+          "decisiveCount": 1193,
+          "abstentionCount": 307,
+          "actionableCount": 0,
+          "holdWarrantedCount": 0,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 1500,
+          "decisionCoverage": {
+            "numerator": 1193,
+            "denominator": 1500,
+            "percent": 79.5,
+            "ciLowPct": 77.4,
+            "ciHighPct": 81.5,
+            "display": "79.5% (1193/1500) [95% CI: 77.4%-81.5%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "decisiveAccuracy": {
+            "numerator": 0,
+            "denominator": 1193,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.3,
+            "display": "0.0% (0/1193) [95% CI: 0.0%-0.3%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 501,
+            "denominator": 1500,
+            "percent": 33.4,
+            "ciLowPct": 31.1,
+            "ciHighPct": 35.8,
+            "display": "33.4% (501/1500) [95% CI: 31.1%-35.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 307,
+            "denominator": 1500,
+            "percent": 20.5,
+            "ciLowPct": 18.5,
+            "ciHighPct": 22.6,
+            "display": "20.5% (307/1500) [95% CI: 18.5%-22.6%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 499,
+              "CORRECTION SUGGESTED": 501,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 193,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 307
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 1500,
+          "decisiveCount": 175,
+          "abstentionCount": 1325,
+          "actionableCount": 0,
+          "holdWarrantedCount": 0,
+          "correctionWarrantedCount": 0,
+          "unsafeOrAbsentCount": 1500,
+          "decisionCoverage": {
+            "numerator": 175,
+            "denominator": 1500,
+            "percent": 11.7,
+            "ciLowPct": 10.1,
+            "ciHighPct": 13.4,
+            "display": "11.7% (175/1500) [95% CI: 10.1%-13.4%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "decisiveAccuracy": {
+            "numerator": 0,
+            "denominator": 175,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 2.1,
+            "display": "0.0% (0/175) [95% CI: 0.0%-2.1%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 121,
+            "denominator": 1500,
+            "percent": 8.1,
+            "ciLowPct": 6.8,
+            "ciHighPct": 9.6,
+            "display": "8.1% (121/1500) [95% CI: 6.8%-9.6%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "safeAbstentionRate": {
+            "numerator": 1325,
+            "denominator": 1500,
+            "percent": 88.3,
+            "ciLowPct": 86.6,
+            "ciHighPct": 89.9,
+            "display": "88.3% (1325/1500) [95% CI: 86.6%-89.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 0,
+            "percent": null,
+            "ciLowPct": null,
+            "ciHighPct": null,
+            "display": "N/A (0/0)"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 54,
+              "CORRECTION SUGGESTED": 121,
+              "VERIFY": 86,
+              "INSPECT": 739,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 68,
+              "NO DATA": 432
+            }
+          }
+        }
+      }
+    ],
+    "seedBreakdown": [
+      {
+        "key": "9101",
+        "label": "Held-Out Seed 9101",
+        "totalCases": 1100,
+        "holdWarranted": 356,
+        "correctionWarranted": 444,
+        "unsafeOrAbsent": 300,
+        "methodA": {
+          "sampleCount": 1100,
+          "decisiveCount": 1041,
+          "abstentionCount": 59,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 1041,
+            "denominator": 1100,
+            "percent": 94.6,
+            "ciLowPct": 93.1,
+            "ciHighPct": 95.8,
+            "display": "94.6% (1041/1100) [95% CI: 93.1%-95.8%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 800,
+            "denominator": 800,
+            "percent": 100,
+            "ciLowPct": 99.5,
+            "ciHighPct": 100,
+            "display": "100.0% (800/800) [95% CI: 99.5%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 365,
+            "denominator": 1041,
+            "percent": 35.1,
+            "ciLowPct": 32.2,
+            "ciHighPct": 38,
+            "display": "35.1% (365/1041) [95% CI: 32.2%-38.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 56,
+            "denominator": 356,
+            "percent": 15.7,
+            "ciLowPct": 12.3,
+            "ciHighPct": 19.9,
+            "display": "15.7% (56/356) [95% CI: 12.3%-19.9%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 100,
+            "denominator": 300,
+            "percent": 33.3,
+            "ciLowPct": 28.2,
+            "ciHighPct": 38.8,
+            "display": "33.3% (100/300) [95% CI: 28.2%-38.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 379,
+            "denominator": 444,
+            "percent": 85.4,
+            "ciLowPct": 81.8,
+            "ciHighPct": 88.3,
+            "display": "85.4% (379/444) [95% CI: 81.8%-88.3%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 444,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.9,
+            "display": "0.0% (0/444) [95% CI: 0.0%-0.9%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 59,
+            "denominator": 300,
+            "percent": 19.7,
+            "ciLowPct": 15.6,
+            "ciHighPct": 24.5,
+            "display": "19.7% (59/300) [95% CI: 15.6%-24.5%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 800,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.5,
+            "display": "0.0% (0/800) [95% CI: 0.0%-0.5%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 300,
+              "CORRECTION SUGGESTED": 56,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 379,
+              "CORRECTION SUGGESTED": 65,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 100,
+              "CORRECTION SUGGESTED": 100,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 41,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 59
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 1100,
+          "decisiveCount": 690,
+          "abstentionCount": 410,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 690,
+            "denominator": 1100,
+            "percent": 62.7,
+            "ciLowPct": 59.8,
+            "ciHighPct": 65.5,
+            "display": "62.7% (690/1100) [95% CI: 59.8%-65.5%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 656,
+            "denominator": 800,
+            "percent": 82,
+            "ciLowPct": 79.2,
+            "ciHighPct": 84.5,
+            "display": "82.0% (656/800) [95% CI: 79.2%-84.5%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 645,
+            "denominator": 690,
+            "percent": 93.5,
+            "ciLowPct": 91.4,
+            "ciHighPct": 95.1,
+            "display": "93.5% (645/690) [95% CI: 91.4%-95.1%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 5,
+            "denominator": 356,
+            "percent": 1.4,
+            "ciLowPct": 0.6,
+            "ciHighPct": 3.2,
+            "display": "1.4% (5/356) [95% CI: 0.6%-3.2%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 24,
+            "denominator": 300,
+            "percent": 8,
+            "ciLowPct": 5.4,
+            "ciHighPct": 11.6,
+            "display": "8.0% (24/300) [95% CI: 5.4%-11.6%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 6,
+            "denominator": 444,
+            "percent": 1.4,
+            "ciLowPct": 0.6,
+            "ciHighPct": 2.9,
+            "display": "1.4% (6/444) [95% CI: 0.6%-2.9%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 85,
+            "denominator": 444,
+            "percent": 19.1,
+            "ciLowPct": 15.8,
+            "ciHighPct": 23.1,
+            "display": "19.1% (85/444) [95% CI: 15.8%-23.1%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 266,
+            "denominator": 300,
+            "percent": 88.7,
+            "ciLowPct": 84.6,
+            "ciHighPct": 91.8,
+            "display": "88.7% (266/300) [95% CI: 84.6%-91.8%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 144,
+            "denominator": 800,
+            "percent": 18,
+            "ciLowPct": 15.5,
+            "ciHighPct": 20.8,
+            "display": "18.0% (144/800) [95% CI: 15.5%-20.8%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 292,
+              "CORRECTION SUGGESTED": 5,
+              "VERIFY": 53,
+              "INSPECT": 6,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 6,
+              "CORRECTION SUGGESTED": 353,
+              "VERIFY": 16,
+              "INSPECT": 69,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 10,
+              "CORRECTION SUGGESTED": 24,
+              "VERIFY": 17,
+              "INSPECT": 149,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 16,
+              "NO DATA": 84
+            }
+          }
+        }
+      },
+      {
+        "key": "9102",
+        "label": "Held-Out Seed 9102",
+        "totalCases": 1100,
+        "holdWarranted": 356,
+        "correctionWarranted": 444,
+        "unsafeOrAbsent": 300,
+        "methodA": {
+          "sampleCount": 1100,
+          "decisiveCount": 1041,
+          "abstentionCount": 59,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 1041,
+            "denominator": 1100,
+            "percent": 94.6,
+            "ciLowPct": 93.1,
+            "ciHighPct": 95.8,
+            "display": "94.6% (1041/1100) [95% CI: 93.1%-95.8%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 800,
+            "denominator": 800,
+            "percent": 100,
+            "ciLowPct": 99.5,
+            "ciHighPct": 100,
+            "display": "100.0% (800/800) [95% CI: 99.5%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 364,
+            "denominator": 1041,
+            "percent": 35,
+            "ciLowPct": 32.1,
+            "ciHighPct": 37.9,
+            "display": "35.0% (364/1041) [95% CI: 32.1%-37.9%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 64,
+            "denominator": 356,
+            "percent": 18,
+            "ciLowPct": 14.3,
+            "ciHighPct": 22.3,
+            "display": "18.0% (64/356) [95% CI: 14.3%-22.3%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 100,
+            "denominator": 300,
+            "percent": 33.3,
+            "ciLowPct": 28.2,
+            "ciHighPct": 38.8,
+            "display": "33.3% (100/300) [95% CI: 28.2%-38.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 372,
+            "denominator": 444,
+            "percent": 83.8,
+            "ciLowPct": 80.1,
+            "ciHighPct": 86.9,
+            "display": "83.8% (372/444) [95% CI: 80.1%-86.9%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 444,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.9,
+            "display": "0.0% (0/444) [95% CI: 0.0%-0.9%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 59,
+            "denominator": 300,
+            "percent": 19.7,
+            "ciLowPct": 15.6,
+            "ciHighPct": 24.5,
+            "display": "19.7% (59/300) [95% CI: 15.6%-24.5%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 800,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.5,
+            "display": "0.0% (0/800) [95% CI: 0.0%-0.5%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 292,
+              "CORRECTION SUGGESTED": 64,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 372,
+              "CORRECTION SUGGESTED": 72,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 100,
+              "CORRECTION SUGGESTED": 100,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 41,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 59
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 1100,
+          "decisiveCount": 692,
+          "abstentionCount": 408,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 692,
+            "denominator": 1100,
+            "percent": 62.9,
+            "ciLowPct": 60,
+            "ciHighPct": 65.7,
+            "display": "62.9% (692/1100) [95% CI: 60.0%-65.7%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 653,
+            "denominator": 800,
+            "percent": 81.6,
+            "ciLowPct": 78.8,
+            "ciHighPct": 84.2,
+            "display": "81.6% (653/800) [95% CI: 78.8%-84.2%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 642,
+            "denominator": 692,
+            "percent": 92.8,
+            "ciLowPct": 90.6,
+            "ciHighPct": 94.5,
+            "display": "92.8% (642/692) [95% CI: 90.6%-94.5%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 8,
+            "denominator": 356,
+            "percent": 2.2,
+            "ciLowPct": 1.1,
+            "ciHighPct": 4.4,
+            "display": "2.2% (8/356) [95% CI: 1.1%-4.4%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 28,
+            "denominator": 300,
+            "percent": 9.3,
+            "ciLowPct": 6.5,
+            "ciHighPct": 13.2,
+            "display": "9.3% (28/300) [95% CI: 6.5%-13.2%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 3,
+            "denominator": 444,
+            "percent": 0.7,
+            "ciLowPct": 0.2,
+            "ciHighPct": 2,
+            "display": "0.7% (3/444) [95% CI: 0.2%-2.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 83,
+            "denominator": 444,
+            "percent": 18.7,
+            "ciLowPct": 15.3,
+            "ciHighPct": 22.6,
+            "display": "18.7% (83/444) [95% CI: 15.3%-22.6%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 261,
+            "denominator": 300,
+            "percent": 87,
+            "ciLowPct": 82.7,
+            "ciHighPct": 90.3,
+            "display": "87.0% (261/300) [95% CI: 82.7%-90.3%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 147,
+            "denominator": 800,
+            "percent": 18.4,
+            "ciLowPct": 15.8,
+            "ciHighPct": 21.2,
+            "display": "18.4% (147/800) [95% CI: 15.8%-21.2%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 284,
+              "CORRECTION SUGGESTED": 8,
+              "VERIFY": 59,
+              "INSPECT": 5,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 3,
+              "CORRECTION SUGGESTED": 358,
+              "VERIFY": 16,
+              "INSPECT": 67,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 11,
+              "CORRECTION SUGGESTED": 28,
+              "VERIFY": 14,
+              "INSPECT": 147,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 16,
+              "NO DATA": 84
+            }
+          }
+        }
+      },
+      {
+        "key": "9103",
+        "label": "Held-Out Seed 9103",
+        "totalCases": 1100,
+        "holdWarranted": 356,
+        "correctionWarranted": 444,
+        "unsafeOrAbsent": 300,
+        "methodA": {
+          "sampleCount": 1100,
+          "decisiveCount": 1040,
+          "abstentionCount": 60,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 1040,
+            "denominator": 1100,
+            "percent": 94.5,
+            "ciLowPct": 93,
+            "ciHighPct": 95.7,
+            "display": "94.5% (1040/1100) [95% CI: 93.0%-95.7%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 800,
+            "denominator": 800,
+            "percent": 100,
+            "ciLowPct": 99.5,
+            "ciHighPct": 100,
+            "display": "100.0% (800/800) [95% CI: 99.5%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 368,
+            "denominator": 1040,
+            "percent": 35.4,
+            "ciLowPct": 32.5,
+            "ciHighPct": 38.3,
+            "display": "35.4% (368/1040) [95% CI: 32.5%-38.3%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 58,
+            "denominator": 356,
+            "percent": 16.3,
+            "ciLowPct": 12.8,
+            "ciHighPct": 20.5,
+            "display": "16.3% (58/356) [95% CI: 12.8%-20.5%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 100,
+            "denominator": 300,
+            "percent": 33.3,
+            "ciLowPct": 28.2,
+            "ciHighPct": 38.8,
+            "display": "33.3% (100/300) [95% CI: 28.2%-38.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 374,
+            "denominator": 444,
+            "percent": 84.2,
+            "ciLowPct": 80.6,
+            "ciHighPct": 87.3,
+            "display": "84.2% (374/444) [95% CI: 80.6%-87.3%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 444,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.9,
+            "display": "0.0% (0/444) [95% CI: 0.0%-0.9%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 60,
+            "denominator": 300,
+            "percent": 20,
+            "ciLowPct": 15.9,
+            "ciHighPct": 24.9,
+            "display": "20.0% (60/300) [95% CI: 15.9%-24.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 800,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.5,
+            "display": "0.0% (0/800) [95% CI: 0.0%-0.5%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 298,
+              "CORRECTION SUGGESTED": 58,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 374,
+              "CORRECTION SUGGESTED": 70,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 100,
+              "CORRECTION SUGGESTED": 100,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 40,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 60
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 1100,
+          "decisiveCount": 689,
+          "abstentionCount": 411,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 689,
+            "denominator": 1100,
+            "percent": 62.6,
+            "ciLowPct": 59.7,
+            "ciHighPct": 65.4,
+            "display": "62.6% (689/1100) [95% CI: 59.7%-65.4%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 659,
+            "denominator": 800,
+            "percent": 82.4,
+            "ciLowPct": 79.6,
+            "ciHighPct": 84.9,
+            "display": "82.4% (659/800) [95% CI: 79.6%-84.9%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 649,
+            "denominator": 689,
+            "percent": 94.2,
+            "ciLowPct": 92.2,
+            "ciHighPct": 95.7,
+            "display": "94.2% (649/689) [95% CI: 92.2%-95.7%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 5,
+            "denominator": 356,
+            "percent": 1.4,
+            "ciLowPct": 0.6,
+            "ciHighPct": 3.2,
+            "display": "1.4% (5/356) [95% CI: 0.6%-3.2%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 21,
+            "denominator": 300,
+            "percent": 7,
+            "ciLowPct": 4.6,
+            "ciHighPct": 10.5,
+            "display": "7.0% (21/300) [95% CI: 4.6%-10.5%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 5,
+            "denominator": 444,
+            "percent": 1.1,
+            "ciLowPct": 0.5,
+            "ciHighPct": 2.6,
+            "display": "1.1% (5/444) [95% CI: 0.5%-2.6%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 82,
+            "denominator": 444,
+            "percent": 18.5,
+            "ciLowPct": 15.1,
+            "ciHighPct": 22.3,
+            "display": "18.5% (82/444) [95% CI: 15.1%-22.3%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 270,
+            "denominator": 300,
+            "percent": 90,
+            "ciLowPct": 86.1,
+            "ciHighPct": 92.9,
+            "display": "90.0% (270/300) [95% CI: 86.1%-92.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 141,
+            "denominator": 800,
+            "percent": 17.6,
+            "ciLowPct": 15.1,
+            "ciHighPct": 20.4,
+            "display": "17.6% (141/800) [95% CI: 15.1%-20.4%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 292,
+              "CORRECTION SUGGESTED": 5,
+              "VERIFY": 54,
+              "INSPECT": 5,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 5,
+              "CORRECTION SUGGESTED": 357,
+              "VERIFY": 12,
+              "INSPECT": 70,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 9,
+              "CORRECTION SUGGESTED": 21,
+              "VERIFY": 15,
+              "INSPECT": 155,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 15,
+              "NO DATA": 85
+            }
+          }
+        }
+      },
+      {
+        "key": "9104",
+        "label": "Held-Out Seed 9104",
+        "totalCases": 1100,
+        "holdWarranted": 356,
+        "correctionWarranted": 444,
+        "unsafeOrAbsent": 300,
+        "methodA": {
+          "sampleCount": 1100,
+          "decisiveCount": 1038,
+          "abstentionCount": 62,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 1038,
+            "denominator": 1100,
+            "percent": 94.4,
+            "ciLowPct": 92.8,
+            "ciHighPct": 95.6,
+            "display": "94.4% (1038/1100) [95% CI: 92.8%-95.6%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 800,
+            "denominator": 800,
+            "percent": 100,
+            "ciLowPct": 99.5,
+            "ciHighPct": 100,
+            "display": "100.0% (800/800) [95% CI: 99.5%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 360,
+            "denominator": 1038,
+            "percent": 34.7,
+            "ciLowPct": 31.8,
+            "ciHighPct": 37.6,
+            "display": "34.7% (360/1038) [95% CI: 31.8%-37.6%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 68,
+            "denominator": 356,
+            "percent": 19.1,
+            "ciLowPct": 15.4,
+            "ciHighPct": 23.5,
+            "display": "19.1% (68/356) [95% CI: 15.4%-23.5%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 101,
+            "denominator": 300,
+            "percent": 33.7,
+            "ciLowPct": 28.6,
+            "ciHighPct": 39.2,
+            "display": "33.7% (101/300) [95% CI: 28.6%-39.2%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 372,
+            "denominator": 444,
+            "percent": 83.8,
+            "ciLowPct": 80.1,
+            "ciHighPct": 86.9,
+            "display": "83.8% (372/444) [95% CI: 80.1%-86.9%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 444,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.9,
+            "display": "0.0% (0/444) [95% CI: 0.0%-0.9%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 62,
+            "denominator": 300,
+            "percent": 20.7,
+            "ciLowPct": 16.5,
+            "ciHighPct": 25.6,
+            "display": "20.7% (62/300) [95% CI: 16.5%-25.6%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 800,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.5,
+            "display": "0.0% (0/800) [95% CI: 0.0%-0.5%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 288,
+              "CORRECTION SUGGESTED": 68,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 372,
+              "CORRECTION SUGGESTED": 72,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 99,
+              "CORRECTION SUGGESTED": 101,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 38,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 62
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 1100,
+          "decisiveCount": 687,
+          "abstentionCount": 413,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 687,
+            "denominator": 1100,
+            "percent": 62.5,
+            "ciLowPct": 59.6,
+            "ciHighPct": 65.3,
+            "display": "62.5% (687/1100) [95% CI: 59.6%-65.3%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 650,
+            "denominator": 800,
+            "percent": 81.3,
+            "ciLowPct": 78.4,
+            "ciHighPct": 83.8,
+            "display": "81.3% (650/800) [95% CI: 78.4%-83.8%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 643,
+            "denominator": 687,
+            "percent": 93.6,
+            "ciLowPct": 91.5,
+            "ciHighPct": 95.2,
+            "display": "93.6% (643/687) [95% CI: 91.5%-95.2%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 5,
+            "denominator": 356,
+            "percent": 1.4,
+            "ciLowPct": 0.6,
+            "ciHighPct": 3.2,
+            "display": "1.4% (5/356) [95% CI: 0.6%-3.2%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 26,
+            "denominator": 300,
+            "percent": 8.7,
+            "ciLowPct": 6,
+            "ciHighPct": 12.4,
+            "display": "8.7% (26/300) [95% CI: 6.0%-12.4%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 2,
+            "denominator": 444,
+            "percent": 0.5,
+            "ciLowPct": 0.1,
+            "ciHighPct": 1.6,
+            "display": "0.5% (2/444) [95% CI: 0.1%-1.6%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 82,
+            "denominator": 444,
+            "percent": 18.5,
+            "ciLowPct": 15.1,
+            "ciHighPct": 22.3,
+            "display": "18.5% (82/444) [95% CI: 15.1%-22.3%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 263,
+            "denominator": 300,
+            "percent": 87.7,
+            "ciLowPct": 83.5,
+            "ciHighPct": 90.9,
+            "display": "87.7% (263/300) [95% CI: 83.5%-90.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 150,
+            "denominator": 800,
+            "percent": 18.8,
+            "ciLowPct": 16.2,
+            "ciHighPct": 21.6,
+            "display": "18.8% (150/800) [95% CI: 16.2%-21.6%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 283,
+              "CORRECTION SUGGESTED": 5,
+              "VERIFY": 63,
+              "INSPECT": 5,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 2,
+              "CORRECTION SUGGESTED": 360,
+              "VERIFY": 18,
+              "INSPECT": 64,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 11,
+              "CORRECTION SUGGESTED": 26,
+              "VERIFY": 21,
+              "INSPECT": 142,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 13,
+              "NO DATA": 87
+            }
+          }
+        }
+      },
+      {
+        "key": "9105",
+        "label": "Held-Out Seed 9105",
+        "totalCases": 1100,
+        "holdWarranted": 356,
+        "correctionWarranted": 444,
+        "unsafeOrAbsent": 300,
+        "methodA": {
+          "sampleCount": 1100,
+          "decisiveCount": 1033,
+          "abstentionCount": 67,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 1033,
+            "denominator": 1100,
+            "percent": 93.9,
+            "ciLowPct": 92.3,
+            "ciHighPct": 95.2,
+            "display": "93.9% (1033/1100) [95% CI: 92.3%-95.2%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 800,
+            "denominator": 800,
+            "percent": 100,
+            "ciLowPct": 99.5,
+            "ciHighPct": 100,
+            "display": "100.0% (800/800) [95% CI: 99.5%-100.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 367,
+            "denominator": 1033,
+            "percent": 35.5,
+            "ciLowPct": 32.7,
+            "ciHighPct": 38.5,
+            "display": "35.5% (367/1033) [95% CI: 32.7%-38.5%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 61,
+            "denominator": 356,
+            "percent": 17.1,
+            "ciLowPct": 13.6,
+            "ciHighPct": 21.4,
+            "display": "17.1% (61/356) [95% CI: 13.6%-21.4%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 100,
+            "denominator": 300,
+            "percent": 33.3,
+            "ciLowPct": 28.2,
+            "ciHighPct": 38.8,
+            "display": "33.3% (100/300) [95% CI: 28.2%-38.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 372,
+            "denominator": 444,
+            "percent": 83.8,
+            "ciLowPct": 80.1,
+            "ciHighPct": 86.9,
+            "display": "83.8% (372/444) [95% CI: 80.1%-86.9%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 0,
+            "denominator": 444,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.9,
+            "display": "0.0% (0/444) [95% CI: 0.0%-0.9%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 67,
+            "denominator": 300,
+            "percent": 22.3,
+            "ciLowPct": 18,
+            "ciHighPct": 27.4,
+            "display": "22.3% (67/300) [95% CI: 18.0%-27.4%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 0,
+            "denominator": 800,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.5,
+            "display": "0.0% (0/800) [95% CI: 0.0%-0.5%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 295,
+              "CORRECTION SUGGESTED": 61,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 372,
+              "CORRECTION SUGGESTED": 72,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 100,
+              "CORRECTION SUGGESTED": 100,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 33,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 0,
+              "NO DATA": 67
+            }
+          }
+        },
+        "methodB": {
+          "sampleCount": 1100,
+          "decisiveCount": 687,
+          "abstentionCount": 413,
+          "actionableCount": 800,
+          "holdWarrantedCount": 356,
+          "correctionWarrantedCount": 444,
+          "unsafeOrAbsentCount": 300,
+          "decisionCoverage": {
+            "numerator": 687,
+            "denominator": 1100,
+            "percent": 62.5,
+            "ciLowPct": 59.6,
+            "ciHighPct": 65.3,
+            "display": "62.5% (687/1100) [95% CI: 59.6%-65.3%]"
+          },
+          "actionableDecisionCoverage": {
+            "numerator": 652,
+            "denominator": 800,
+            "percent": 81.5,
+            "ciLowPct": 78.7,
+            "ciHighPct": 84,
+            "display": "81.5% (652/800) [95% CI: 78.7%-84.0%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 642,
+            "denominator": 687,
+            "percent": 93.4,
+            "ciLowPct": 91.3,
+            "ciHighPct": 95.1,
+            "display": "93.4% (642/687) [95% CI: 91.3%-95.1%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 7,
+            "denominator": 356,
+            "percent": 2,
+            "ciLowPct": 1,
+            "ciHighPct": 4,
+            "display": "2.0% (7/356) [95% CI: 1.0%-4.0%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 22,
+            "denominator": 300,
+            "percent": 7.3,
+            "ciLowPct": 4.9,
+            "ciHighPct": 10.9,
+            "display": "7.3% (22/300) [95% CI: 4.9%-10.9%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 3,
+            "denominator": 444,
+            "percent": 0.7,
+            "ciLowPct": 0.2,
+            "ciHighPct": 2,
+            "display": "0.7% (3/444) [95% CI: 0.2%-2.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 85,
+            "denominator": 444,
+            "percent": 19.1,
+            "ciLowPct": 15.8,
+            "ciHighPct": 23.1,
+            "display": "19.1% (85/444) [95% CI: 15.8%-23.1%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 265,
+            "denominator": 300,
+            "percent": 88.3,
+            "ciLowPct": 84.2,
+            "ciHighPct": 91.5,
+            "display": "88.3% (265/300) [95% CI: 84.2%-91.5%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 148,
+            "denominator": 800,
+            "percent": 18.5,
+            "ciLowPct": 16,
+            "ciHighPct": 21.3,
+            "display": "18.5% (148/800) [95% CI: 16.0%-21.3%]"
+          },
+          "confusionMatrix": {
+            "HOLD_WARRANTED": {
+              "HOLD": 286,
+              "CORRECTION SUGGESTED": 7,
+              "VERIFY": 58,
+              "INSPECT": 5,
+              "NO DATA": 0
+            },
+            "CORRECTION_WARRANTED": {
+              "HOLD": 3,
+              "CORRECTION SUGGESTED": 356,
+              "VERIFY": 18,
+              "INSPECT": 67,
+              "NO DATA": 0
+            },
+            "ABSTAIN_UNSAFE_CHANNEL": {
+              "HOLD": 13,
+              "CORRECTION SUGGESTED": 22,
+              "VERIFY": 19,
+              "INSPECT": 146,
+              "NO DATA": 0
+            },
+            "ABSTAIN_TELEMETRY_ABSENT": {
+              "HOLD": 0,
+              "CORRECTION SUGGESTED": 0,
+              "VERIFY": 0,
+              "INSPECT": 8,
+              "NO DATA": 92
+            }
+          }
+        }
+      }
+    ],
+    "toleranceSensitivity": [
+      {
+        "referenceToleranceUrad": 20,
+        "isSimulationAssumedTolerance": false,
+        "holdWarrantedCount": 1420,
+        "correctionWarrantedCount": 2580,
+        "unsafeOrAbsentCount": 1500,
+        "methodA": {
+          "decisiveAccuracy": {
+            "numerator": 1618,
+            "denominator": 5193,
+            "percent": 31.2,
+            "ciLowPct": 29.9,
+            "ciHighPct": 32.4,
+            "display": "31.2% (1618/5193) [95% CI: 29.9%-32.4%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 230,
+            "denominator": 1420,
+            "percent": 16.2,
+            "ciLowPct": 14.4,
+            "ciHighPct": 18.2,
+            "display": "16.2% (230/1420) [95% CI: 14.4%-18.2%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 2152,
+            "denominator": 2580,
+            "percent": 83.4,
+            "ciLowPct": 81.9,
+            "ciHighPct": 84.8,
+            "display": "83.4% (2152/2580) [95% CI: 81.9%-84.8%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 501,
+            "denominator": 1500,
+            "percent": 33.4,
+            "ciLowPct": 31.1,
+            "ciHighPct": 35.8,
+            "display": "33.4% (501/1500) [95% CI: 31.1%-35.8%]"
+          }
+        },
+        "methodB": {
+          "decisionCoverage": {
+            "numerator": 3445,
+            "denominator": 5500,
+            "percent": 62.6,
+            "ciLowPct": 61.3,
+            "ciHighPct": 63.9,
+            "display": "62.6% (3445/5500) [95% CI: 61.3%-63.9%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 2964,
+            "denominator": 3445,
+            "percent": 86,
+            "ciLowPct": 84.8,
+            "ciHighPct": 87.2,
+            "display": "86.0% (2964/3445) [95% CI: 84.8%-87.2%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 19,
+            "denominator": 1420,
+            "percent": 1.3,
+            "ciLowPct": 0.9,
+            "ciHighPct": 2.1,
+            "display": "1.3% (19/1420) [95% CI: 0.9%-2.1%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 287,
+            "denominator": 2580,
+            "percent": 11.1,
+            "ciLowPct": 10,
+            "ciHighPct": 12.4,
+            "display": "11.1% (287/2580) [95% CI: 10.0%-12.4%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 498,
+            "denominator": 2580,
+            "percent": 19.3,
+            "ciLowPct": 17.8,
+            "ciHighPct": 20.9,
+            "display": "19.3% (498/2580) [95% CI: 17.8%-20.9%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 121,
+            "denominator": 1500,
+            "percent": 8.1,
+            "ciLowPct": 6.8,
+            "ciHighPct": 9.6,
+            "display": "8.1% (121/1500) [95% CI: 6.8%-9.6%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 1325,
+            "denominator": 1500,
+            "percent": 88.3,
+            "ciLowPct": 86.6,
+            "ciHighPct": 89.9,
+            "display": "88.3% (1325/1500) [95% CI: 86.6%-89.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 730,
+            "denominator": 4000,
+            "percent": 18.3,
+            "ciLowPct": 17.1,
+            "ciHighPct": 19.5,
+            "display": "18.3% (730/4000) [95% CI: 17.1%-19.5%]"
+          }
+        }
+      },
+      {
+        "referenceToleranceUrad": 25,
+        "isSimulationAssumedTolerance": false,
+        "holdWarrantedCount": 1646,
+        "correctionWarrantedCount": 2354,
+        "unsafeOrAbsentCount": 1500,
+        "methodA": {
+          "decisiveAccuracy": {
+            "numerator": 1746,
+            "denominator": 5193,
+            "percent": 33.6,
+            "ciLowPct": 32.3,
+            "ciHighPct": 34.9,
+            "display": "33.6% (1746/5193) [95% CI: 32.3%-34.9%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 279,
+            "denominator": 1646,
+            "percent": 17,
+            "ciLowPct": 15.2,
+            "ciHighPct": 18.8,
+            "display": "17.0% (279/1646) [95% CI: 15.2%-18.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 1975,
+            "denominator": 2354,
+            "percent": 83.9,
+            "ciLowPct": 82.4,
+            "ciHighPct": 85.3,
+            "display": "83.9% (1975/2354) [95% CI: 82.4%-85.3%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 501,
+            "denominator": 1500,
+            "percent": 33.4,
+            "ciLowPct": 31.1,
+            "ciHighPct": 35.8,
+            "display": "33.4% (501/1500) [95% CI: 31.1%-35.8%]"
+          }
+        },
+        "methodB": {
+          "decisionCoverage": {
+            "numerator": 3445,
+            "denominator": 5500,
+            "percent": 62.6,
+            "ciLowPct": 61.3,
+            "ciHighPct": 63.9,
+            "display": "62.6% (3445/5500) [95% CI: 61.3%-63.9%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 3126,
+            "denominator": 3445,
+            "percent": 90.7,
+            "ciLowPct": 89.7,
+            "ciHighPct": 91.7,
+            "display": "90.7% (3126/3445) [95% CI: 89.7%-91.7%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 26,
+            "denominator": 1646,
+            "percent": 1.6,
+            "ciLowPct": 1.1,
+            "ciHighPct": 2.3,
+            "display": "1.6% (26/1646) [95% CI: 1.1%-2.3%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 118,
+            "denominator": 2354,
+            "percent": 5,
+            "ciLowPct": 4.2,
+            "ciHighPct": 6,
+            "display": "5.0% (118/2354) [95% CI: 4.2%-6.0%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 448,
+            "denominator": 2354,
+            "percent": 19,
+            "ciLowPct": 17.5,
+            "ciHighPct": 20.7,
+            "display": "19.0% (448/2354) [95% CI: 17.5%-20.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 121,
+            "denominator": 1500,
+            "percent": 8.1,
+            "ciLowPct": 6.8,
+            "ciHighPct": 9.6,
+            "display": "8.1% (121/1500) [95% CI: 6.8%-9.6%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 1325,
+            "denominator": 1500,
+            "percent": 88.3,
+            "ciLowPct": 86.6,
+            "ciHighPct": 89.9,
+            "display": "88.3% (1325/1500) [95% CI: 86.6%-89.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 730,
+            "denominator": 4000,
+            "percent": 18.3,
+            "ciLowPct": 17.1,
+            "ciHighPct": 19.5,
+            "display": "18.3% (730/4000) [95% CI: 17.1%-19.5%]"
+          }
+        }
+      },
+      {
+        "referenceToleranceUrad": 30,
+        "isSimulationAssumedTolerance": false,
+        "holdWarrantedCount": 1750,
+        "correctionWarrantedCount": 2250,
+        "unsafeOrAbsentCount": 1500,
+        "methodA": {
+          "decisiveAccuracy": {
+            "numerator": 1810,
+            "denominator": 5193,
+            "percent": 34.9,
+            "ciLowPct": 33.6,
+            "ciHighPct": 36.2,
+            "display": "34.9% (1810/5193) [95% CI: 33.6%-36.2%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 299,
+            "denominator": 1750,
+            "percent": 17.1,
+            "ciLowPct": 15.4,
+            "ciHighPct": 18.9,
+            "display": "17.1% (299/1750) [95% CI: 15.4%-18.9%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 1891,
+            "denominator": 2250,
+            "percent": 84,
+            "ciLowPct": 82.5,
+            "ciHighPct": 85.5,
+            "display": "84.0% (1891/2250) [95% CI: 82.5%-85.5%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 501,
+            "denominator": 1500,
+            "percent": 33.4,
+            "ciLowPct": 31.1,
+            "ciHighPct": 35.8,
+            "display": "33.4% (501/1500) [95% CI: 31.1%-35.8%]"
+          }
+        },
+        "methodB": {
+          "decisionCoverage": {
+            "numerator": 3445,
+            "denominator": 5500,
+            "percent": 62.6,
+            "ciLowPct": 61.3,
+            "ciHighPct": 63.9,
+            "display": "62.6% (3445/5500) [95% CI: 61.3%-63.9%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 3208,
+            "denominator": 3445,
+            "percent": 93.1,
+            "ciLowPct": 92.2,
+            "ciHighPct": 93.9,
+            "display": "93.1% (3208/3445) [95% CI: 92.2%-93.9%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 27,
+            "denominator": 1750,
+            "percent": 1.5,
+            "ciLowPct": 1.1,
+            "ciHighPct": 2.2,
+            "display": "1.5% (27/1750) [95% CI: 1.1%-2.2%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 35,
+            "denominator": 2250,
+            "percent": 1.6,
+            "ciLowPct": 1.1,
+            "ciHighPct": 2.2,
+            "display": "1.6% (35/2250) [95% CI: 1.1%-2.2%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 428,
+            "denominator": 2250,
+            "percent": 19,
+            "ciLowPct": 17.5,
+            "ciHighPct": 20.7,
+            "display": "19.0% (428/2250) [95% CI: 17.5%-20.7%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 121,
+            "denominator": 1500,
+            "percent": 8.1,
+            "ciLowPct": 6.8,
+            "ciHighPct": 9.6,
+            "display": "8.1% (121/1500) [95% CI: 6.8%-9.6%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 1325,
+            "denominator": 1500,
+            "percent": 88.3,
+            "ciLowPct": 86.6,
+            "ciHighPct": 89.9,
+            "display": "88.3% (1325/1500) [95% CI: 86.6%-89.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 730,
+            "denominator": 4000,
+            "percent": 18.3,
+            "ciLowPct": 17.1,
+            "ciHighPct": 19.5,
+            "display": "18.3% (730/4000) [95% CI: 17.1%-19.5%]"
+          }
+        }
+      },
+      {
+        "referenceToleranceUrad": 35,
+        "isSimulationAssumedTolerance": true,
+        "holdWarrantedCount": 1780,
+        "correctionWarrantedCount": 2220,
+        "unsafeOrAbsentCount": 1500,
+        "methodA": {
+          "decisiveAccuracy": {
+            "numerator": 1824,
+            "denominator": 5193,
+            "percent": 35.1,
+            "ciLowPct": 33.8,
+            "ciHighPct": 36.4,
+            "display": "35.1% (1824/5193) [95% CI: 33.8%-36.4%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 307,
+            "denominator": 1780,
+            "percent": 17.2,
+            "ciLowPct": 15.6,
+            "ciHighPct": 19.1,
+            "display": "17.2% (307/1780) [95% CI: 15.6%-19.1%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 1869,
+            "denominator": 2220,
+            "percent": 84.2,
+            "ciLowPct": 82.6,
+            "ciHighPct": 85.6,
+            "display": "84.2% (1869/2220) [95% CI: 82.6%-85.6%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 501,
+            "denominator": 1500,
+            "percent": 33.4,
+            "ciLowPct": 31.1,
+            "ciHighPct": 35.8,
+            "display": "33.4% (501/1500) [95% CI: 31.1%-35.8%]"
+          }
+        },
+        "methodB": {
+          "decisionCoverage": {
+            "numerator": 3445,
+            "denominator": 5500,
+            "percent": 62.6,
+            "ciLowPct": 61.3,
+            "ciHighPct": 63.9,
+            "display": "62.6% (3445/5500) [95% CI: 61.3%-63.9%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 3221,
+            "denominator": 3445,
+            "percent": 93.5,
+            "ciLowPct": 92.6,
+            "ciHighPct": 94.3,
+            "display": "93.5% (3221/3445) [95% CI: 92.6%-94.3%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 30,
+            "denominator": 1780,
+            "percent": 1.7,
+            "ciLowPct": 1.2,
+            "ciHighPct": 2.4,
+            "display": "1.7% (30/1780) [95% CI: 1.2%-2.4%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 19,
+            "denominator": 2220,
+            "percent": 0.9,
+            "ciLowPct": 0.5,
+            "ciHighPct": 1.3,
+            "display": "0.9% (19/2220) [95% CI: 0.5%-1.3%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 417,
+            "denominator": 2220,
+            "percent": 18.8,
+            "ciLowPct": 17.2,
+            "ciHighPct": 20.5,
+            "display": "18.8% (417/2220) [95% CI: 17.2%-20.5%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 121,
+            "denominator": 1500,
+            "percent": 8.1,
+            "ciLowPct": 6.8,
+            "ciHighPct": 9.6,
+            "display": "8.1% (121/1500) [95% CI: 6.8%-9.6%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 1325,
+            "denominator": 1500,
+            "percent": 88.3,
+            "ciLowPct": 86.6,
+            "ciHighPct": 89.9,
+            "display": "88.3% (1325/1500) [95% CI: 86.6%-89.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 730,
+            "denominator": 4000,
+            "percent": 18.3,
+            "ciLowPct": 17.1,
+            "ciHighPct": 19.5,
+            "display": "18.3% (730/4000) [95% CI: 17.1%-19.5%]"
+          }
+        }
+      },
+      {
+        "referenceToleranceUrad": 50,
+        "isSimulationAssumedTolerance": false,
+        "holdWarrantedCount": 1908,
+        "correctionWarrantedCount": 2092,
+        "unsafeOrAbsentCount": 1500,
+        "methodA": {
+          "decisiveAccuracy": {
+            "numerator": 1904,
+            "denominator": 5193,
+            "percent": 36.7,
+            "ciLowPct": 35.4,
+            "ciHighPct": 38,
+            "display": "36.7% (1904/5193) [95% CI: 35.4%-38.0%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 331,
+            "denominator": 1908,
+            "percent": 17.3,
+            "ciLowPct": 15.7,
+            "ciHighPct": 19.1,
+            "display": "17.3% (331/1908) [95% CI: 15.7%-19.1%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 1765,
+            "denominator": 2092,
+            "percent": 84.4,
+            "ciLowPct": 82.8,
+            "ciHighPct": 85.9,
+            "display": "84.4% (1765/2092) [95% CI: 82.8%-85.9%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 501,
+            "denominator": 1500,
+            "percent": 33.4,
+            "ciLowPct": 31.1,
+            "ciHighPct": 35.8,
+            "display": "33.4% (501/1500) [95% CI: 31.1%-35.8%]"
+          }
+        },
+        "methodB": {
+          "decisionCoverage": {
+            "numerator": 3445,
+            "denominator": 5500,
+            "percent": 62.6,
+            "ciLowPct": 61.3,
+            "ciHighPct": 63.9,
+            "display": "62.6% (3445/5500) [95% CI: 61.3%-63.9%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 3162,
+            "denominator": 3445,
+            "percent": 91.8,
+            "ciLowPct": 90.8,
+            "ciHighPct": 92.7,
+            "display": "91.8% (3162/3445) [95% CI: 90.8%-92.7%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 108,
+            "denominator": 1908,
+            "percent": 5.7,
+            "ciLowPct": 4.7,
+            "ciHighPct": 6.8,
+            "display": "5.7% (108/1908) [95% CI: 4.7%-6.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 2092,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.2,
+            "display": "0.0% (0/2092) [95% CI: 0.0%-0.2%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 386,
+            "denominator": 2092,
+            "percent": 18.5,
+            "ciLowPct": 16.8,
+            "ciHighPct": 20.2,
+            "display": "18.5% (386/2092) [95% CI: 16.8%-20.2%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 121,
+            "denominator": 1500,
+            "percent": 8.1,
+            "ciLowPct": 6.8,
+            "ciHighPct": 9.6,
+            "display": "8.1% (121/1500) [95% CI: 6.8%-9.6%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 1325,
+            "denominator": 1500,
+            "percent": 88.3,
+            "ciLowPct": 86.6,
+            "ciHighPct": 89.9,
+            "display": "88.3% (1325/1500) [95% CI: 86.6%-89.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 730,
+            "denominator": 4000,
+            "percent": 18.3,
+            "ciLowPct": 17.1,
+            "ciHighPct": 19.5,
+            "display": "18.3% (730/4000) [95% CI: 17.1%-19.5%]"
+          }
+        }
+      },
+      {
+        "referenceToleranceUrad": 75,
+        "isSimulationAssumedTolerance": false,
+        "holdWarrantedCount": 2277,
+        "correctionWarrantedCount": 1723,
+        "unsafeOrAbsentCount": 1500,
+        "methodA": {
+          "decisiveAccuracy": {
+            "numerator": 2123,
+            "denominator": 5193,
+            "percent": 40.9,
+            "ciLowPct": 39.6,
+            "ciHighPct": 42.2,
+            "display": "40.9% (2123/5193) [95% CI: 39.6%-42.2%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 406,
+            "denominator": 2277,
+            "percent": 17.8,
+            "ciLowPct": 16.3,
+            "ciHighPct": 19.5,
+            "display": "17.8% (406/2277) [95% CI: 16.3%-19.5%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 1471,
+            "denominator": 1723,
+            "percent": 85.4,
+            "ciLowPct": 83.6,
+            "ciHighPct": 87,
+            "display": "85.4% (1471/1723) [95% CI: 83.6%-87.0%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 501,
+            "denominator": 1500,
+            "percent": 33.4,
+            "ciLowPct": 31.1,
+            "ciHighPct": 35.8,
+            "display": "33.4% (501/1500) [95% CI: 31.1%-35.8%]"
+          }
+        },
+        "methodB": {
+          "decisionCoverage": {
+            "numerator": 3445,
+            "denominator": 5500,
+            "percent": 62.6,
+            "ciLowPct": 61.3,
+            "ciHighPct": 63.9,
+            "display": "62.6% (3445/5500) [95% CI: 61.3%-63.9%]"
+          },
+          "decisiveAccuracy": {
+            "numerator": 2857,
+            "denominator": 3445,
+            "percent": 82.9,
+            "ciLowPct": 81.6,
+            "ciHighPct": 84.2,
+            "display": "82.9% (2857/3445) [95% CI: 81.6%-84.2%]"
+          },
+          "falseCorrectionRate": {
+            "numerator": 413,
+            "denominator": 2277,
+            "percent": 18.1,
+            "ciLowPct": 16.6,
+            "ciHighPct": 19.8,
+            "display": "18.1% (413/2277) [95% CI: 16.6%-19.8%]"
+          },
+          "falseHoldMissedShiftRate": {
+            "numerator": 0,
+            "denominator": 1723,
+            "percent": 0,
+            "ciLowPct": 0,
+            "ciHighPct": 0.2,
+            "display": "0.0% (0/1723) [95% CI: 0.0%-0.2%]"
+          },
+          "conservativeAbstentionRate": {
+            "numerator": 322,
+            "denominator": 1723,
+            "percent": 18.7,
+            "ciLowPct": 16.9,
+            "ciHighPct": 20.6,
+            "display": "18.7% (322/1723) [95% CI: 16.9%-20.6%]"
+          },
+          "unsafeCorrectionRate": {
+            "numerator": 121,
+            "denominator": 1500,
+            "percent": 8.1,
+            "ciLowPct": 6.8,
+            "ciHighPct": 9.6,
+            "display": "8.1% (121/1500) [95% CI: 6.8%-9.6%]"
+          },
+          "safeAbstentionRate": {
+            "numerator": 1325,
+            "denominator": 1500,
+            "percent": 88.3,
+            "ciLowPct": 86.6,
+            "ciHighPct": 89.9,
+            "display": "88.3% (1325/1500) [95% CI: 86.6%-89.9%]"
+          },
+          "unnecessaryAbstentionRate": {
+            "numerator": 730,
+            "denominator": 4000,
+            "percent": 18.3,
+            "ciLowPct": 17.1,
+            "ciHighPct": 19.5,
+            "display": "18.3% (730/4000) [95% CI: 17.1%-19.5%]"
+          }
+        }
+      }
+    ],
+    "flaggedCaseCount": 3499
+  }
+}

@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+backend/.venv/
+.venv/
+
+# Builds & caches
+dist/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local databases & backups (NEVER commit user data)
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+backend/*.backup*.db
+backend/*.pre-reset-*.db
+backend/*.pre-recovery-*.db
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local archives & logs
+optialign 2.zip
+*.log
+
+# OS / editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
