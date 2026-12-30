@@ -44,8 +44,23 @@ engine = create_app_engine(settings.effective_database_url)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
 
 
+_OPTIALIGN_TABLES = (
+    "experiments",
+    "synthetic_observations",
+    "decision_history",
+    "benchmark_runs",
+    "benchmark_failure_cases",
+    "app_settings",
+    "report_snapshots",
+    "user_accounts",
+    "session_tokens",
+    "audit_logs",
+    "system_errors",
+)
+
+
 def init_db(target_engine: Engine = engine) -> None:
-    """Create database tables and idempotently migrate missing columns across SQLite and PostgreSQL."""
+    """Create database tables, migrate columns across dialects, and enforce Postgres RLS."""
     from . import models  # noqa: F401
 
     Base.metadata.create_all(bind=target_engine)
@@ -61,6 +76,26 @@ def init_db(target_engine: Engine = engine) -> None:
             conn.execute(
                 text("ALTER TABLE decision_history ADD COLUMN proposed_residual_urad FLOAT")
             )
+
+        if target_engine.dialect.name == "postgresql":
+            for table_name in _OPTIALIGN_TABLES:
+                conn.execute(text(f'ALTER TABLE "{table_name}" ENABLE ROW LEVEL SECURITY'))
+                conn.execute(
+                    text(
+                        f"""
+                        DO $$
+                        BEGIN
+                            IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+                                REVOKE ALL ON TABLE "{table_name}" FROM anon;
+                            END IF;
+                            IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+                                REVOKE ALL ON TABLE "{table_name}" FROM authenticated;
+                            END IF;
+                        END
+                        $$;
+                        """
+                    )
+                )
 
 
 def get_db() -> Generator[Session, None, None]:
