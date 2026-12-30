@@ -318,7 +318,11 @@ export const AuthScreen: React.FC = () => {
               className="w-full justify-center h-8 text-[11.5px]"
             >
               <WifiOff size={13} />
-              <span>Continue in Offline Local Mode (No SQLite Sync)</span>
+              <span>
+                {IS_REMOTE_BACKEND
+                  ? 'Continue in Guest Simulation Mode (Browser Only)'
+                  : 'Continue in Offline Local Mode (No SQLite Sync)'}
+              </span>
             </Button>
 
             <Button
@@ -340,8 +344,8 @@ export const AuthScreen: React.FC = () => {
             }}
           >
             Argon2id password hashing and session verification run on{' '}
-            <code className="font-mono-tech">{API_HOST_LABEL}</code>. Offline Local Mode uses browser
-            storage only and does not sync to backend database until signed in.
+            <code className="font-mono-tech">{API_HOST_LABEL}</code>. Guest Simulation stays in
+            your browser only and never accesses protected cloud records or databases without sign-in.
           </div>
         </form>
       </div>

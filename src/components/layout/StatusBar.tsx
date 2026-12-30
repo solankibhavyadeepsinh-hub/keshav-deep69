@@ -47,6 +47,7 @@ export const StatusBar: React.FC = () => {
         : 'var(--status-error)';
 
   const dbEngineLabel = IS_REMOTE_BACKEND ? 'POSTGRES LIVE' : 'SQLITE LIVE';
+  const offlineLabel = IS_REMOTE_BACKEND ? 'GUEST SANDBOX (BROWSER ONLY)' : 'OFFLINE LOCAL MODE';
   const backendLabel =
     backendStatus === 'connected' && authMode === 'authenticated'
       ? `${dbEngineLabel} (${currentUser?.role.toUpperCase() ?? 'AUTH'})`
@@ -56,7 +57,7 @@ export const StatusBar: React.FC = () => {
           ? 'BACKEND: ERROR (RETRY)'
           : lastSyncedAtIso
             ? `OFFLINE · CACHED @ ${lastSyncedAtIso.slice(11, 19)}Z`
-            : 'OFFLINE LOCAL MODE';
+            : offlineLabel;
 
   const backendColor =
     backendStatus === 'connected' && authMode === 'authenticated'
