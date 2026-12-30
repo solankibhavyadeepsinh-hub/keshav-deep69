@@ -14,7 +14,7 @@ import {
   DEFAULT_SIMULATION_RULE_VERSION,
 } from '../utils/simulationEngineSelector.ts';
 
-export const APP_VERSION = 'v0.8.0-phase8';
+export const APP_VERSION = 'v1.0.1';
 export const DEFAULT_DURATION_SEC = 30.0;
 export const STEP_SEC = 0.2;
 

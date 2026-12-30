@@ -97,7 +97,7 @@ export const HeroOpticalDiagram: React.FC = () => {
             color: 'var(--status-warning)',
           }}
         >
-          SYNTHETIC DIAGRAM
+          ILLUSTRATIVE STATIC DIAGRAM
         </span>
       </div>
 
@@ -398,7 +398,7 @@ export const HeroOpticalDiagram: React.FC = () => {
         <div className="space-y-0.5 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="font-mono-tech text-[10px] uppercase" style={{ color: 'var(--text-muted)' }}>
-              ENGINE OUTPUT:
+              ILLUSTRATIVE CONCEPT (NOT LIVE ENGINE):
             </span>
             <span
               className="font-mono-tech px-2 py-0.5 text-[10.5px] font-semibold"
@@ -416,7 +416,7 @@ export const HeroOpticalDiagram: React.FC = () => {
             </span>
           </div>
           <p className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
-            {active.caption}
+            {active.caption} Illustrative static schematic only — use the Interactive Demo below for live Safety-First V2.2-65 evaluations (at 60% brightness, V2.2-65 returns VERIFY).
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-# OptiAlign — Local Release README (v1.0 Closure)
+# OptiAlign — Local Release README (v1.0.1)
 
 > **SYNTHETIC SIMULATION — NOT FIELD VALIDATED.**
 > OptiAlign is a local-first engineering research and educational simulation platform using synthetic data only. It does not control physical hardware and has not undergone physical, optical bench, or field validation.
@@ -6,15 +6,15 @@
 ## 1. System Requirements
 
 - **Operating System:** Windows 10 or Windows 11 (local single-workstation use)
-- **Node.js:** Tested with `v26.15.1` (Node.js 20+ recommended) and `npm`
+- **Node.js:** **Recommended: `Node.js 22.20.0`** (passed independent verification, including `npm test` with `node --experimental-strip-types`). Also tested locally on `v26.15.1`. **Do not use `Node.js 20.19.2`**, which cannot execute the current test command (`node --experimental-strip-types`).
 - **Python:** Tested with `3.14.6` (Python 3.12+ recommended) with `venv`
 - **Browser:** Modern Chromium/Edge/Firefox desktop browser
 - **Ports:** `127.0.0.1:8000` (FastAPI SQLite backend) and `localhost:5173` (Vite frontend preview / dev)
-- **Package Identifiers:** Frontend `package.json` version `0.1.0`; backend API reported version `0.8.0-phase8`
+- **Release Identifiers:** Application release `v1.0.1` (frontend `APP_VERSION`: `v1.0.1`, `package.json`: `1.0.1`, backend API: `1.0.1`). Historical algorithm/benchmark rule identifiers (`optialign-rules-v0.4.0`, `optialign-rules-v2.2.0-exp`, `optialign-rules-v2.2.0-balanced-exp`) remain explicitly preserved and unchanged.
 
 ## 2. Fresh Installation Instructions
 
-Extract `OptiAlign_Final_v1.0.zip` to a local folder (no spaces issues, e.g. `C:\Apps\OptiAlign`), open PowerShell in that folder, and run:
+Extract `OptiAlign_v1.0.1_Review.zip` (packaged with portable forward-slash ZIP entry paths for Windows, macOS, and Linux extractors) to a local folder (e.g. `C:\Apps\OptiAlign`), open PowerShell in that folder, and run:
 
 ### Frontend setup and production build
 ```powershell

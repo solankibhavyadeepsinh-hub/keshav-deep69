@@ -2,7 +2,10 @@ import React, { useMemo, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { createPresetExperiments, SYNTHETIC_PROJECTS } from '../../data/syntheticExperiments';
 import { evaluateBrightnessBaseline } from '../../utils/benchmarkEngine';
-import { evaluateDecision } from '../../utils/decisionEngine';
+import {
+  DEFAULT_SIMULATION_ALGORITHM_MODE,
+  evaluateWithSimulationAlgorithm,
+} from '../../utils/simulationEngineSelector';
 import { generateLocalReportSnapshot } from '../../utils/reportEngine';
 import { OpticalBenchCanvas } from '../optical/OpticalBenchCanvas';
 import { Button } from '../ui/Button';
@@ -25,13 +28,26 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onOpenWorkspac
   const attenuationExp = publicPresets[1] ?? publicPresets[0];
   const attenuationFrame = attenuationExp.frames[Math.min(38, attenuationExp.frames.length - 1)];
 
-  const sampleEval = useMemo(() => evaluateDecision(sampleFrame, project), [project, sampleFrame]);
+  const sampleEval = useMemo(
+    () =>
+      evaluateWithSimulationAlgorithm(
+        sampleFrame,
+        project,
+        DEFAULT_SIMULATION_ALGORITHM_MODE,
+      ),
+    [project, sampleFrame],
+  );
   const attenEvalA = useMemo(
     () => evaluateBrightnessBaseline(attenuationFrame),
     [attenuationFrame],
   );
   const attenEvalB = useMemo(
-    () => evaluateDecision(attenuationFrame, project),
+    () =>
+      evaluateWithSimulationAlgorithm(
+        attenuationFrame,
+        project,
+        DEFAULT_SIMULATION_ALGORITHM_MODE,
+      ),
     [attenuationFrame, project],
   );
 
@@ -55,7 +71,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onOpenWorkspac
 
   const tabs: { id: ShowcaseTabId; label: string; moduleTag: string }[] = [
     { id: 'workspace', label: 'Simulation Workspace', moduleTag: 'OpticalBenchCanvas' },
-    { id: 'inspector', label: 'Decision Inspector', moduleTag: 'evaluateDecision()' },
+    { id: 'inspector', label: 'Decision Inspector', moduleTag: 'V2.2-65' },
     { id: 'comparison', label: 'Comparative Analysis', moduleTag: 'Method A vs Method B' },
     { id: 'failures', label: 'Disagreements & Uncertainty', moduleTag: 'Disagreements & Uncertainty' },
     { id: 'reports', label: 'Research Reports', moduleTag: 'Evidence Traceability' },
@@ -236,7 +252,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onOpenWorkspac
               >
                 <div className="flex items-center justify-between">
                   <span className="font-mono-tech text-[11px] uppercase" style={{ color: 'var(--accent-cyan)' }}>
-                    Method B · OptiAlign Evidence-Guided
+                    Method B · OptiAlign Safety-First (V2.2-65)
                   </span>
                   <DecisionStateBadge state={attenEvalB.decisionState} />
                 </div>
@@ -276,7 +292,7 @@ export const ProductShowcase: React.FC<ProductShowcaseProps> = ({ onOpenWorkspac
                     <DecisionStateBadge state={attenEvalB.decisionState} />
                   </td>
                   <td className="px-3 py-2.5" style={{ color: 'var(--text-secondary)' }}>
-                    Scalar brightness drops trigger steering under Method A even when marker telemetry shows near-zero angular shift.
+                    Low scalar brightness (30.9%) triggers steering under Method A, whereas Safety-First V2.2-65 requests VERIFY because brightness is below the 65% floor despite modest 12.4 µrad marker error.
                   </td>
                 </tr>
               </tbody>

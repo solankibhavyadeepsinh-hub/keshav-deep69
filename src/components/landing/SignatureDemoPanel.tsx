@@ -1,77 +1,35 @@
 import React, { useMemo, useState } from 'react';
 import { SYNTHETIC_PROJECTS } from '../../data/syntheticExperiments';
 import { TelemetryFrame } from '../../types/optialign';
-import { evaluateDecision } from '../../utils/decisionEngine';
+import {
+  buildLandingDemoFrame,
+  SIGNATURE_DEMO_PRESETS,
+  type SignatureDemoPreset,
+  type SignatureDemoPresetId,
+} from '../../utils/landingDemoPresets';
+import {
+  DEFAULT_SIMULATION_ALGORITHM_MODE,
+  evaluateWithSimulationAlgorithm,
+  getAlgorithmDescriptor,
+} from '../../utils/simulationEngineSelector';
 import { DecisionStateBadge, EvidenceStateBadge } from '../ui/DecisionBadges';
 import { ProvenanceTag } from '../ui/ProvenanceTag';
 
-export type SignatureDemoPresetId =
-  | 'reduced-brightness'
-  | 'changed-marker'
-  | 'missing-info'
-  | 'conflicting';
-
-interface SignatureDemoPreset {
-  id: SignatureDemoPresetId;
-  label: string;
-  brightnessPct: number;
-  markerUrad: number;
-  available: boolean;
-  obstruction: boolean;
-  summary: string;
-}
-
-const DEMO_PRESETS: SignatureDemoPreset[] = [
-  {
-    id: 'reduced-brightness',
-    label: 'Reduced Simulated Brightness',
-    brightnessPct: 60,
-    markerUrad: 6,
-    available: true,
-    obstruction: false,
-    summary: 'Brightness dropped from 92% to 60% while marker stays near 0 µrad.',
-  },
-  {
-    id: 'changed-marker',
-    label: 'Changed Marker Observation',
-    brightnessPct: 60,
-    markerUrad: 148,
-    available: true,
-    obstruction: false,
-    summary: 'Same 60% brightness with +148 µrad displaced receiver marker.',
-  },
-  {
-    id: 'missing-info',
-    label: 'Missing Information',
-    brightnessPct: 0,
-    markerUrad: 0,
-    available: false,
-    obstruction: false,
-    summary: 'Receiver telemetry marked unavailable; engine refuses actuation.',
-  },
-  {
-    id: 'conflicting',
-    label: 'Conflicting Observations',
-    brightnessPct: 88,
-    markerUrad: 8,
-    available: true,
-    obstruction: false,
-    summary: 'High brightness conflicts with orthogonal yaw shift and -33.2 dBm power.',
-  },
-];
+export type { SignatureDemoPresetId };
 
 interface SignatureDemoPanelProps {
   compact?: boolean;
 }
 
 export const SignatureDemoPanel: React.FC<SignatureDemoPanelProps> = ({ compact = false }) => {
-  const [selectedPreset, setSelectedPreset] = useState<SignatureDemoPresetId>('reduced-brightness');
-  const [brightnessPct, setBrightnessPct] = useState<number>(60);
+  const [selectedPreset, setSelectedPreset] = useState<SignatureDemoPresetId>('nominal-hold');
+  const [brightnessPct, setBrightnessPct] = useState<number>(82);
   const [markerUrad, setMarkerUrad] = useState<number>(6);
   const [available, setAvailable] = useState<boolean>(true);
   const [obstruction, setObstruction] = useState<boolean>(false);
 
   const project = SYNTHETIC_PROJECTS[0];
+  const engineDescriptor = getAlgorithmDescriptor(DEFAULT_SIMULATION_ALGORITHM_MODE);
 
   const applyPreset = (preset: SignatureDemoPreset) => {
     setSelectedPreset(preset.id);
@@ -83,48 +41,25 @@ export const SignatureDemoPanel: React.FC<SignatureDemoPanelProps> = ({ compact 
 
   const isConflictingMode = selectedPreset === 'conflicting' && available && !obstruction;
 
-  const syntheticFrame: TelemetryFrame = useMemo(() => {
-    const orthogonalYaw = isConflictingMode ? 112 : Math.round(-markerUrad * 0.25);
-    const totalAngular = Math.round(Math.hypot(markerUrad, orthogonalYaw) * 10) / 10;
-    const rxPower = !available || obstruction
-      ? -55
-      : isConflictingMode
-        ? -33.2
-        : Number((-18 - (100 - brightnessPct) * 0.14).toFixed(2));
-    const scint = isConflictingMode ? 0.42 : 0.08;
-
-    const trackingState: TelemetryFrame['trackingState'] = !available || obstruction
-      ? 'DEGRADED'
-      : totalAngular >= 100
-        ? 'THRESHOLD_EXCEEDED'
-        : brightnessPct < 55
-          ? 'DEGRADED'
-          : 'ALIGNED';
-
-    return {
-      tSec: 6.0,
-      pitchErrUrad: available && !obstruction ? markerUrad : 0,
-      yawErrUrad: available && !obstruction ? orthogonalYaw : 0,
-      totalAngularErrUrad: available && !obstruction ? totalAngular : 0,
-      fsmPitchCmdUrad: 0,
-      fsmYawCmdUrad: 0,
-      qpdOffsetXUm: available && !obstruction ? Number((markerUrad * 0.24).toFixed(1)) : 0,
-      qpdOffsetYUm: 0,
-      rxPowerDbm: rxPower,
-      scintillationIndex: scint,
-      trackingState,
-      dataValid: available && !obstruction,
-      relativeBrightnessPct: available ? (obstruction ? 0 : brightnessPct) : null,
-      markerObservationUrad: available && !obstruction ? markerUrad : null,
-      expectedBrightnessPct: 92,
-      expectedMarkerUrad: 150,
-      obstructionActive: obstruction,
-      observationAvailable: available,
-    };
-  }, [available, brightnessPct, isConflictingMode, markerUrad, obstruction]);
+  const syntheticFrame: TelemetryFrame = useMemo(
+    () =>
+      buildLandingDemoFrame({
+        brightnessPct,
+        markerUrad,
+        available,
+        obstruction,
+        conflictingMode: isConflictingMode,
+      }),
+    [available, brightnessPct, isConflictingMode, markerUrad, obstruction],
+  );
 
   const evaluation = useMemo(
-    () => evaluateDecision(syntheticFrame, project),
+    () =>
+      evaluateWithSimulationAlgorithm(
+        syntheticFrame,
+        project,
+        DEFAULT_SIMULATION_ALGORITHM_MODE,
+      ),
     [project, syntheticFrame],
   );
 
@@ -146,7 +81,7 @@ export const SignatureDemoPanel: React.FC<SignatureDemoPanelProps> = ({ compact 
       >
         <div className="flex items-center gap-2 flex-wrap">
           <span className="font-mono-tech text-[11px] font-semibold uppercase tracking-wider">
-            SYNTHETIC DECISION ENGINE · LABEL-BLIND EVALUATION
+            LIVE ENGINE · {engineDescriptor.shortLabel.toUpperCase()} ({engineDescriptor.ruleVersion})
           </span>
           <ProvenanceTag provenance="simulated-input" compact />
         </div>
@@ -157,12 +92,12 @@ export const SignatureDemoPanel: React.FC<SignatureDemoPanelProps> = ({ compact 
 
       {/* Preset Tabs */}
       <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#303941]"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-[#303941]"
         style={{ borderBottom: '1px solid var(--border-subtle)' }}
         role="tablist"
         aria-label="Synthetic observation presets"
       >
-        {DEMO_PRESETS.map((preset) => {
+        {SIGNATURE_DEMO_PRESETS.map((preset) => {
           const active = selectedPreset === preset.id;
           return (
             <button
@@ -306,8 +241,9 @@ export const SignatureDemoPanel: React.FC<SignatureDemoPanelProps> = ({ compact 
               }}
             >
               Adjust sliders or switch scenarios above to observe how{' '}
-              <code className="font-mono-tech">evaluateDecision()</code> separates low-margin
-              attenuation from verified angular displacement.
+              <code className="font-mono-tech">Safety-First V2.2-65</code> matches the workspace
+              default engine. At 60% brightness (below the 65% floor), both 6 µrad and 148 µrad
+              marker observations return <code className="font-mono-tech">VERIFY</code>.
             </div>
           )}
         </div>

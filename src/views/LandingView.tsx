@@ -590,9 +590,9 @@ export const LandingView: React.FC = () => {
                 <p className="text-[12.5px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                   <strong style={{ color: 'var(--text-primary)' }}>Baseline (Method A):</strong>{' '}
                   triggers correction whenever scalar brightness falls below threshold.{' '}
-                  <strong style={{ color: 'var(--text-primary)' }}>OptiAlign (Method B):</strong>{' '}
-                  requires non-conflicting marker observation and validity checks before suggesting
-                  mirror trim.
+                  <strong style={{ color: 'var(--text-primary)' }}>OptiAlign (Method B, live default V2.2-65):</strong>{' '}
+                  requires non-conflicting marker observation, brightness safety floor, and validity checks before suggesting
+                  mirror trim. Legacy Phase 4 benchmarks retain <code className="font-mono-tech">optialign-rules-v0.4.0</code> attribution.
                 </p>
               </div>
 
@@ -640,7 +640,7 @@ export const LandingView: React.FC = () => {
                 },
                 {
                   title: '06 · Reproducibility',
-                  text: 'Every run logs benchmark seed, rule version (optialign-rules-v0.4.0), dataset provenance, and immutable SQLite snapshot records.',
+                  text: 'Every run logs benchmark seed, explicit rule version (legacy optialign-rules-v0.4.0 for frozen Phase 4 benchmarks; optialign-rules-v2.2.0-exp for default live V2.2-65), dataset provenance, and immutable SQLite snapshot records.',
                 },
                 {
                   title: '07 · Future Lab Validation Requirements',
